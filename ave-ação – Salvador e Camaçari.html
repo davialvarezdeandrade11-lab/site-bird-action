@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfcfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f0d" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Educação ambiental contra o tráfico de aves silvestres em Salvador e Camaçari, Bahia.">
+<title>ave-ação – Salvador e Camaçari</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--bg:#fbfcfb;--ink:#0d1512;--mut:#66736d;--line:#e3e9e5;--acc:#0b6e4f;--accs:#e9f3ee;--warn:#c2410c;--warns:#fdeee6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a0f0d;--ink:#eef3f0;--mut:#8d9b95;--line:#1d2824;--acc:#5fcfa3;--accs:#10261d;--warn:#ff8a5c;--warns:#2a1710}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a0f0d;--ink:#eef3f0;--mut:#8d9b95;--line:#1d2824;--acc:#5fcfa3;--accs:#10261d;--warn:#ff8a5c;--warns:#2a1710}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:96px;font-size:16px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:560px;margin:0 auto;padding:0 22px;overflow-x:clip}
+.tab{display:none}.tab.on{display:block}
+h1,h2,h3{line-height:1.1;letter-spacing:-.03em}
+.hero{position:relative;padding:56px 0 40px}
+.hero::after{content:"";position:absolute;right:-22px;top:0;width:55%;height:100%;background:repeating-linear-gradient(90deg,var(--acc) 0 1px,transparent 1px 13px);opacity:.28;-webkit-mask-image:linear-gradient(90deg,transparent,#000 75%);mask-image:linear-gradient(90deg,transparent,#000 75%);pointer-events:none}
+.hero h1{position:relative;font-size:clamp(54px,18vw,80px);font-weight:800;letter-spacing:-.05em;line-height:.92}
+.hero p{position:relative;margin-top:20px;max-width:30ch;font-size:19px;line-height:1.45}
+.hero .loc{font-size:14px;font-weight:600;color:var(--mut)}
+h2{font-size:30px;font-weight:800;margin:12px 0 10px}
+h3{font-size:18px;font-weight:700;margin:0 0 8px}
+p{margin:0 0 12px}
+.mut{color:var(--mut);font-size:14px}
+.fact{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0 18px;margin-bottom:34px}
+.fact p{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.link{background:none;border:1px solid var(--line);border-radius:99px;color:var(--ink);font:600 13px "Manrope",system-ui,sans-serif;padding:8px 16px;cursor:pointer;margin-top:4px}
+.sec{margin-bottom:36px}
+.steps{list-style:none;border-left:1px solid var(--line);margin:18px 0 18px 5px;padding:0}
+.steps li{position:relative;padding:0 0 16px 24px;margin:0;font-weight:600}
+.steps li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.steps li:last-child{padding-bottom:0}
+.steps li:last-child::before{box-shadow:0 0 0 4px var(--accs)}
+.local{background:var(--accs);border-radius:22px;padding:22px}
+.btn{display:block;width:100%;border:1px solid transparent;border-radius:16px;padding:16px;font:700 16px "Manrope",system-ui,sans-serif;background:var(--ink);color:var(--bg);cursor:pointer;text-align:center;text-decoration:none;margin-top:12px}
+.btn.done{background:var(--acc);color:var(--bg)}
+.btn.alt{background:none;color:var(--ink);border-color:var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 0;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:300;color:var(--mut);line-height:1;width:16px;text-align:center}
+details[open] summary::after{content:"\2013"}
+summary>span:not(.chip){flex:1;display:grid}
+summary b{font-size:17px;letter-spacing:-.01em}
+summary em{font-size:13px;color:var(--mut)}
+.chip{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut);white-space:nowrap}
+.chip.r{border-color:var(--warn);color:var(--warn)}
+details p{padding:0 0 6px}
+.ph{display:inline-block;margin:0 0 18px;color:var(--acc);font-weight:700;font-size:14px}
+.filters{display:flex;gap:8px;overflow-x:auto;margin:16px -22px 10px;padding:0 22px 4px;scrollbar-width:none}
+.filters button{flex:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:8px 14px;font:600 13px "Manrope",system-ui,sans-serif;cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;background:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px;font:600 16px "Manrope",system-ui,sans-serif;cursor:pointer}
+.opt.ok{border-color:var(--acc);background:var(--accs)}
+.opt.no{border-color:var(--warn);background:var(--warns)}
+.res{background:var(--accs);border-radius:22px;padding:22px;margin-top:16px}
+.res h3{font-size:30px;font-weight:800}
+.call{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:10px;color:var(--ink);text-decoration:none}
+.call b{font-size:24px;font-weight:800;letter-spacing:-.03em;display:block;line-height:1.1}
+.call span{font-size:13px;color:var(--mut);display:block;margin-top:3px}
+.call::after{content:"Ligar";color:var(--acc);font-weight:700;font-size:14px}
+ol,ul{padding-left:22px;margin-bottom:14px}
+li{margin-bottom:6px}
+.no-do li::marker{content:"\2013  ";color:var(--warn);font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:12px 4px 10px;font:600 12px "Manrope",system-ui,sans-serif;display:grid;gap:4px;justify-items:center;cursor:pointer}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--acc)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+@keyframes hop{35%{transform:translateY(-6px) rotate(-8deg)}70%{transform:translateY(0) rotate(4deg)}}
+@keyframes pulse{40%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}}
+@keyframes grow{from{width:var(--from)}}
+@keyframes ring{from{box-shadow:0 0 0 0 var(--acc)}to{box-shadow:0 0 0 12px transparent}}
+@keyframes flap{50%{transform:scaleY(.4)}}
+@keyframes fly{0%{transform:translateX(-80px);opacity:0}12%,88%{opacity:1}100%{transform:translateX(340px);opacity:0}}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.tab.on{animation:swap .4s ease both}
+.hero::after{animation:wipe 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) .05s both}
+.hero p{animation:rise .9s cubic-bezier(.2,.7,.2,1) .25s both}
+.hero .loc{animation-delay:.4s}
+.sky{position:absolute;right:-10px;top:14px;width:64%;height:auto;overflow:visible;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.fb{animation:fly 18s linear infinite}
+.fb path{transform-box:fill-box;transform-origin:50% 100%;animation:flap 1.1s ease-in-out infinite}
+.sw{animation:swap .45s ease both}
+.steps{position:relative}
+.steps::before{content:'';position:absolute;left:-1px;top:0;width:2px;height:0;background:var(--acc);transition:height 1.4s ease}
+.steps.lit::before{height:100%}
+.steps li::before{transition:background .35s ease;transition-delay:calc(var(--i)*.35s)}
+.steps.lit li::before{background:var(--acc)}
+.steps.lit li:last-child::before{animation:ring 2s ease-out 1.8s infinite}
+.gl{width:64px;height:48px;padding:6px;background:var(--accs);border-radius:16px;flex:none}
+#birds details{animation:rise .5s cubic-bezier(.2,.7,.2,1) calc(min(var(--i),8)*45ms) both}
+details[open] .gl{animation:hop .55s ease}
+details[open] p,details[open] .ph{animation:swap .4s ease both}
+.btn,.opt,.link,.call,.filters button{transition:transform .15s ease,background .2s,border-color .2s,color .2s}
+.btn:active,.link:active,.filters button:active{transform:scale(.97)}
+.opt:active,.call:active{transform:scale(.985)}
+.btn.done{animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
+.opt.ok{animation:pulse .5s ease}
+.opt.no{animation:shake .4s ease}
+.res{animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.bar{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;width:var(--to);background:var(--acc);border-radius:99px;animation:grow .6s ease both}
+nav button{position:relative;transition:color .25s}
+nav button::before{content:'';position:absolute;top:-1px;left:30%;right:30%;height:2px;background:var(--acc);border-radius:2px;transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+nav button.on::before{transform:scaleX(1)}
+nav button.on svg{animation:hop .5s ease}
+nav svg{transition:transform .2s}
+nav button:active svg{transform:scale(.85)}
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.fx i{position:absolute;top:-20px;width:8px;height:16px;border-radius:50% 50% 50% 0;animation:fall linear both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}}
+main{zoom:var(--z,1)}
+.a11y{position:fixed;top:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0;z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ab{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ap{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;width:min(280px,calc(100vw - 28px));display:grid;gap:10px;animation:pop .3s cubic-bezier(.2,.9,.3,1.2) both}
+.ap[hidden]{display:none}
+.ap .row{display:flex;align-items:center;gap:8px}
+.ap .row span{flex:1;font-weight:600}
+.ap button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.ap .tg[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:root[data-hc='1']{color-scheme:light;--bg:#fff;--ink:#000;--mut:#1a1a1a;--line:#000;--acc:#00573a;--accs:#e3f1ea;--warn:#a32a00;--warns:#ffe9df}
+[data-hc='1'] .hero::after,[data-hc='1'] .sky{opacity:.15}
+.lb{display:block;font-weight:600;font-size:14px;margin-top:14px}
+.fld{display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:none;color:var(--ink);font:inherit;font-weight:500;margin-top:6px}
+.fld:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.pv{white-space:pre-wrap;font-size:13px;line-height:1.55;background:var(--accs);border-radius:14px;padding:14px;margin-top:16px;color:var(--ink)}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:16px 0}
+.pl b{display:block;font-size:17px;letter-spacing:-.01em}
+.pl span{display:block;font-size:14px;color:var(--mut)}
+.pl em{display:block;font-size:13px;font-style:normal;margin-top:4px}
+.pl a{flex:none;color:var(--acc);font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+.opt:disabled{cursor:default;color:var(--ink)}
+#nx{scroll-margin-bottom:110px}
+@media (hover:hover){.btn:hover{opacity:.88}.opt:not(:disabled):hover,.call:hover,.pl a:hover{border-color:var(--acc)}.filters button:hover,.link:hover{border-color:var(--ink)}summary:hover b{color:var(--acc)}}
+@media (min-width:700px){main{max-width:720px}#birds,#places{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-items:start}.hero p{max-width:36ch}}
+@media (min-width:960px){body{padding-bottom:0;padding-left:104px}main{max-width:880px;padding:0 40px}.hero{padding-top:72px}nav{top:0;right:auto;width:104px;flex-direction:column;justify-content:center;gap:6px;border-top:0;border-right:1px solid var(--line);padding-bottom:0}nav button{flex:none;padding:14px 4px}nav button::before{top:22%;bottom:22%;left:-1px;right:auto;width:2px;height:auto;transform:scaleY(0)}nav button.on::before{transform:scaleY(1)}}
+.ap .row button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.st{padding:18px 0;border-bottom:1px solid var(--line)}
+.st b{display:block;font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:6px}
+.st em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px}
+.st span{display:block}
+.st a{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--acc)}
+.call.m::after{content:'Enviar'}
+.call.w::after{content:'Abrir'}
+.call.m b{font-size:17px;word-break:break-all}
+[data-kid='1'] body{font-size:18px}
+[data-kid='1'] .opt,[data-kid='1'] .btn{border-radius:22px}
+</style>
+</head>
+<body>
+<div class="a11y"><button class="ab" id="ab" aria-label="Acessibilidade" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></button><div class="ap" id="ap" hidden><b>Acessibilidade</b><div class="row"><span>Texto</span><button id="zm" aria-label="Diminuir texto">A−</button><button id="zr" aria-label="Tamanho normal do texto">A</button><button id="zp" aria-label="Aumentar texto">A+</button></div><div class="row"><span>Idioma</span><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button></div><button class="tg" id="kid" aria-pressed="false">Modo criança</button><button class="tg" id="hc" aria-pressed="false">Alto contraste</button><button class="tg" id="rd">Ler esta tela em voz alta</button></div></div>
+<noscript><p style="padding:24px">Ative o JavaScript para usar o ave-ação.</p></noscript>
+<main>
+
+<section id="t-inicio" class="tab on">
+  <header class="hero">
+    <svg class="sky" viewBox="0 0 300 130" aria-hidden="true"><g class="fb" style="animation-duration:19s"><g transform="translate(40 30)"><path d="M0 8q7-9 14 0q7-9 14 0"/></g></g><g class="fb" style="animation-duration:25s;animation-delay:-9s"><g transform="translate(90 75) scale(.75)"><path d="M0 8q7-9 14 0q7-9 14 0"/></g></g><g class="fb" style="animation-duration:15s;animation-delay:-5s"><g transform="translate(20 105) scale(.55)"><path d="M0 8q7-9 14 0q7-9 14 0"/></g></g></svg>
+    <h1>ave-ação</h1>
+    <p id="hp">Ave silvestre é da natureza, não de gaiola. Aprenda a reconhecer, evitar e denunciar o tráfico de aves.</p>
+    <p class="loc">Salvador e Camaçari, Bahia</p>
+  </header>
+
+  <div class="fact"><p id="fact" aria-live="polite"></p><button class="link" id="nf">Outro fato</button></div>
+
+  <div class="sec">
+    <h2>Por onde a ave passa</h2>
+    <ol class="steps"><li>Captura na mata</li><li>Transporte escondido</li><li>Venda em feira ou internet</li><li>Comprador, o elo que você pode quebrar</li></ol>
+    <p>Muitas aves morrem no caminho. Sem compradores, o ciclo perde força: o último elo é você.</p>
+  </div>
+
+  <div class="sec local">
+    <h3>Aqui na nossa região</h3>
+    <p>O litoral norte e a região metropolitana de Salvador têm Mata Atlântica, restingas, dunas e lagoas. Em Camaçari, áreas como a APA Rio Capivara e a APA Lagoas de Guarajuba protegem esse ambiente, que serve de casa para aves como o canário-da-terra e o curió.</p>
+    <p class="mut" style="margin:0">Em Salvador, parques como Pituaçu e a região do Abaeté também são ótimos para observar aves livres.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Faça sua parte</h2>
+    <p>Prometa não comprar ave retirada da natureza e denunciar quando vir a venda.</p>
+    <button class="btn" id="pledge"></button>
+    <button class="btn alt" id="share">Convidar um amigo</button>
+    <p class="mut" style="margin-top:14px">Dica: no Chrome do Android, toque em ⋮ e depois em “Adicionar à tela inicial” para usar como aplicativo.</p>
+  </div>
+</section>
+
+<section id="t-aves" class="tab">
+  <h2>Aves mais visadas</h2>
+  <p class="mut">Toque em uma ave para saber mais. Os desenhos mostram as cores aproximadas de cada espécie; para ver fotos reais, use “Ver fotos da espécie”. Todas são protegidas por lei quando retiradas da natureza, e a ocorrência varia conforme o ambiente.</p>
+  <div class="filters" id="filters"></div>
+  <p class="mut" id="cnt"></p>
+  <div id="birds"></div>
+  <div class="local" style="margin-top:20px">
+    <h3>Gosta de aves? Observe.</h3>
+    <p style="margin:0">Binóculo, câmera e um caderninho de anotações mostram a beleza das aves sem tirar nenhuma da natureza. Muitos grupos de observação de aves aceitam iniciantes.</p>
+    <button class="link" data-go="obs" style="margin-top:14px">Ver onde observar</button>
+  </div>
+</section>
+
+<section id="t-obs" class="tab">
+  <h2>Onde observar</h2>
+  <p class="mut">Lugares da região metropolitana para ver aves livres. O que aparece varia com a hora, a estação e o local; confirme horários e regras de acesso antes de ir.</p>
+  <div id="places"></div>
+  <h3 style="margin-top:26px">Como observar sem incomodar</h3>
+  <ul><li>Vá cedo: o começo da manhã tem mais aves ativas.</li><li>Leve binóculo e fale baixo.</li><li>Não alimente e não use áudio para atrair aves.</li><li>Fique nas trilhas e não mexa em ninhos.</li></ul>
+</section>
+
+<section id="t-quiz" class="tab">
+  <h2>Teste seus conhecimentos</h2>
+  <div id="qz"></div>
+</section>
+
+<section id="t-casos" class="tab">
+  <h2>Casos e dados</h2>
+  <p class="mut">Números e ocorrências recentes na Bahia, de órgãos públicos e da imprensa. Conferido em dezembro de 2026; os números mudam. Resumos feitos pelo app, com o link da matéria completa.</p>
+  <div id="stats"></div>
+  <h3 style="margin-top:30px">Casos recentes</h3>
+  <div id="cases"></div>
+</section>
+
+<section id="t-agir" class="tab">
+  <h2>Viu algo? Denuncie.</h2>
+  <p>Você não precisa se identificar em todos os canais. Não confronte vendedores: seu papel é avisar quem pode agir.</p>
+  <a class="call" href="tel:08000618080"><div><b>0800 061 8080</b><span>Linha Verde do IBAMA</span></div></a>
+  <a class="call" href="tel:181"><div><b>181</b><span>Disque-Denúncia (Bahia)</span></div></a>
+  <a class="call" href="tel:190"><div><b>190</b><span>Polícia Militar, para flagrante. Peça a Coppa (Polícia Ambiental), que atende Salvador e a região metropolitana.</span></div></a>
+
+  <h3 style="margin-top:28px">Contatos oficiais na Bahia</h3>
+  <a class="call w" href="https://wa.me/5571996613998" target="_blank" rel="noopener"><div><b>(71) 99661-3998</b><span>Disque Fauna do Inema (WhatsApp): ave ferida, resgate e entrega voluntária no CETAS de Salvador</span></div></a>
+  <a class="call" href="tel:08000711400"><div><b>0800 071 1400</b><span>Disque Denúncia do Inema</span></div></a>
+  <a class="call m" href="mailto:denuncia@inema.ba.gov.br"><div><b>denuncia@inema.ba.gov.br</b><span>E-mail de denúncias do Inema</span></div></a>
+  <a class="call" href="tel:+557131184267"><div><b>(71) 3118-4267</b><span>Inema, em Salvador. Segunda a sexta, 8h30 às 12h30 e 13h30 às 17h30</span></div></a>
+  <p class="mut" style="margin-top:12px">Segundo o Inema, a entrega voluntária de animal silvestre é isenta de sanções. Não consegui confirmar telefones das prefeituras de Salvador e Camaçari; procure a secretaria de meio ambiente no site de cada prefeitura. Contatos conferidos em fontes oficiais em dezembro de 2026.</p>
+
+  <h3 style="margin-top:28px">Monte sua denúncia</h3>
+  <p class="mut">O texto fica só no seu aparelho. Depois você copia, compartilha pelo canal que preferir ou lê durante a ligação.</p>
+  <label class="lb">O que você viu<select class="fld" id="d-t"><option>Venda de aves</option><option>Aves em gaiolas pequenas ou escondidas</option><option>Captura ou armadilha</option><option>Transporte suspeito</option><option>Outro</option></select></label>
+  <label class="lb">Onde<input class="fld" id="d-o" placeholder="Rua, bairro e ponto de referência"></label>
+  <label class="lb">Quando<input class="fld" id="d-q" placeholder="Dia e horário aproximado"></label>
+  <label class="lb">Descrição<textarea class="fld" id="d-d" rows="3" placeholder="Quantas aves, quais espécies, perfil ou placa, se houver"></textarea></label>
+  <pre class="pv" id="d-p"></pre>
+  <button class="btn" id="d-s">Compartilhar texto</button>
+  <button class="btn alt" id="d-c">Copiar texto</button>
+
+  <h3 style="margin-top:28px">Ajude a denúncia a funcionar</h3>
+  <ul>
+    <li>Anote o local exato, o dia e o horário.</li>
+    <li>Descreva as aves: espécie, quantidade e se estão em gaiolas pequenas.</li>
+    <li>Registre perfil de rede social, anúncio ou placa de veículo, se houver.</li>
+    <li>Fotografe só se for seguro e discreto.</li>
+  </ul>
+
+  <h3>Encontrou uma ave silvestre ferida ou filhote?</h3>
+  <ol>
+    <li>Coloque em uma caixa de papelão com furos, escura e silenciosa.</li>
+    <li>Mantenha longe de crianças e animais domésticos.</li>
+    <li>Ligue para o IBAMA ou para a Polícia Ambiental e peça orientação sobre onde entregar.</li>
+  </ol>
+
+  <h3>Evite</h3>
+  <ul class="no-do">
+    <li>Comprar ave “só uma”, mesmo de pena.</li>
+    <li>Forçar água ou comida na ave.</li>
+    <li>Soltar ave de cativeiro em qualquer mata: ela pode não sobreviver nem se adaptar.</li>
+  </ul>
+
+  <h3>Como saber se é legal</h3>
+  <p>Aves canoras criadas em casa devem vir de criadouro autorizado, com anilha oficial no pé e documentação. Sem anilha e sem papéis, desconfie e não compre.</p>
+  <p class="mut">Conteúdo educativo. A captura, a venda e a manutenção de ave silvestre sem autorização são crime pela Lei de Crimes Ambientais (Lei 9.605/1998), além de multas por animal. Confira os canais atualizados nos sites do IBAMA e do INEMA.</p>
+</section>
+
+</main>
+
+<nav aria-label="Navegação principal">
+  <button class="on" data-t="inicio" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-t="aves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5zM16 8L2 22M17.5 15H9"/></svg>Aves</button>
+  <button data-t="obs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Observe</button>
+  <button data-t="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Quiz</button>
+  <button data-t="casos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Casos</button>
+  <button data-t="agir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Denuncie</button>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+var LANG=['en','es'].includes(S.g('ave-lang'))?S.g('ave-lang'):'pt',D={en:{},es:{}};
+function tr(s){return LANG==='pt'?s:D[LANG][s]||s}
+const TABS=['inicio','aves','obs','quiz','casos','agir'];
+const hid=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'inicio'};
+function show(id){
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+id));
+  $$('nav button').forEach(b=>{const on=b.dataset.t===id;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+function go(id){if(!location.hash||hid()!==id)location.hash=id;else window.scrollTo(0,0)}
+addEventListener('hashchange',()=>{show(hid());stopRead()});
+$$('nav button,[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.t||b.dataset.go));
+show(hid());
+
+const F=[
+ "Aves canoras como o curió e o canário-da-terra só podem ser criadas em casa se vierem de criadouro autorizado, com anilha oficial.",
+ "Muitas aves morrem durante o transporte, escondidas em caixas, tubos e bagagens sem ventilação.",
+ "Aves espalham sementes e controlam insetos. Cada ave retirada faz falta para a Mata Atlântica e a restinga.",
+ "Comprar “só uma” ave alimenta a demanda: onde há compradores, há quem capture.",
+ "Nem toda ave apreendida pode voltar à natureza. Ela passa por avaliação em um centro de triagem de animais silvestres."
+];
+let fi=0;
+$('#nf').onclick=()=>{fi++;rf(true)};
+
+const B=[
+{n:"Curió",s:"Sporophila angolensis",k:["#8a3f1e","#1a1a1a","#1a1a1a","#2b2b2b"],g:"c",r:1,t:"Muito capturado",d:"Famoso pelo canto, é uma das aves mais perseguidas por traficantes. Em várias regiões, já ficou raro na natureza.",w:"Bordas de mata, brejos e áreas de capim."},
+{n:"Canário-da-terra",s:"Sicalis flaveola",k:["#f2c230","#f5a21a","#9a8a2c","#d8cfa8"],g:"c",r:1,t:"Muito capturado",d:"O amarelinho de campos, restingas e quintais é tão conhecido que é capturado em grande número para venda ilegal.",w:"Campos abertos, restingas e jardins."},
+{n:"Trinca-ferro",s:"Saltator similis",k:["#9a9f86","#6f7766","#5c6350","#222222"],g:"c",r:1,t:"Muito capturado",d:"Canto forte e variado. É muito procurado como ave de gaiola e figura entre as espécies mais comuns no comércio ilegal.",w:"Matas, capoeiras e bordas de mata."},
+{n:"Baiano",s:"Sporophila nigricollis",k:["#e8c92a","#1a1a1a","#6b6a3a","#222222"],g:"c",r:1,t:"Capturado",d:"Pequeno pássaro de barriga amarela e cabeça escura, capturado para viver em gaiola.",w:"Capinzais, brejos e bordas de mata."},
+{n:"Sabiá-laranjeira",s:"Turdus rufiventris",k:["#c8631f","#6e5a45","#6e5a45","#e0a020"],g:"c",r:1,t:"Capturado",d:"Ave-símbolo do Brasil, de canto marcante. Mesmo sendo comum, não pode ser retirada da natureza nem mantida sem autorização.",w:"Matas, parques e quintais arborizados."},
+{n:"Azulão",s:"Cyanoloxia brissonii",k:["#1f3a8a","#1f3a8a","#162a66","#333333"],g:"c",r:0,t:"Capturado",d:"O macho azul-escuro e o canto bonito fazem dele alvo frequente de armadilhas.",w:"Matas secas, capoeiras e bordas de mata."},
+{n:"Cardeal-do-nordeste (galo-de-campina)",s:"Paroaria dominicana",k:["#b8bfc3","#d3322b","#6e777c","#8b9196"],g:"c",r:0,t:"Muito capturado",d:"De cabeça vermelha e visual marcante, é típico do Nordeste. A beleza faz dele alvo constante do comércio ilegal.",w:"Caatinga e áreas abertas do Nordeste."},
+{n:"Corrupião (sofrê)",s:"Icterus jamacaii",k:["#f08a1c","#1a1a1a","#1a1a1a","#555555"],g:"c",r:0,t:"Muito capturado",d:"Plumagem laranja e preta e canto melodioso. É um dos pássaros mais cobiçados do Nordeste.",w:"Caatinga e matas secas do Nordeste."},
+{n:"Bicudo",s:"Sporophila maximiliani",k:["#1a1a1a","#1a1a1a","#8a8a8a","#2b2b2b"],g:"c",r:0,t:"Ameaçado",d:"Quase desapareceu da natureza em grande parte do país por causa da captura para gaiola e da perda de habitat.",w:"Brejos e áreas alagadas; hoje raríssimo."},
+{n:"Pintassilgo-do-nordeste",s:"Spinus yarrellii",k:["#d4c42a","#1a1a1a","#1a1a1a","#c9b88a"],g:"c",r:0,t:"Ameaçado",d:"Raro e vulnerável à extinção. A captura para o comércio ilegal e a perda de habitat reduziram suas populações.",w:"Matas e capoeiras; muito difícil de ver."},
+{n:"Tiê-sangue",s:"Ramphocelus bresilius",k:["#d12a2a","#d12a2a","#8a1217","#c9c2b8"],g:"o",r:1,t:"Capturado",d:"A plumagem vermelha vistosa o torna cobiçado como ave de gaiola. É típico da Mata Atlântica.",w:"Mata Atlântica, bordas de mata e capoeiras."},
+{n:"Sanhaço-do-coqueiro",s:"Thraupis palmarum",k:["#8c9150","#a3a874","#4a4f36","#333333"],g:"o",r:1,t:"Comum na região",d:"Comum em palmeiras, praças e jardins do litoral baiano. Fácil de observar e deve ficar livre.",w:"Cidades, jardins e coqueirais."},
+{n:"Sabiá-da-praia",s:"Mimus gilvus",k:["#a39c90","#8d877b","#5c574d","#333333"],g:"o",r:1,t:"Comum na região",d:"Imita o canto de outras aves e é fácil de ver na restinga e em áreas abertas do litoral. Observe de longe.",w:"Restingas, dunas e jardins do litoral."},
+{n:"Papagaio-verdadeiro",s:"Amazona aestiva",k:["#3fa34d","#f2d12c","#2a7a37","#2b2b2b"],g:"p",r:0,t:"Muito capturado",d:"Filhotes são retirados dos ninhos para virar animal de estimação. Cada ninho saqueado reduz a população.",w:"Caatinga, cerrado e matas do interior baiano."},
+{n:"Papagaio-chauá",s:"Amazona rhodocorytha",k:["#3f9a47","#b84a45","#2a7a37","#3a3a3a"],g:"p",r:1,t:"Ameaçado",d:"Papagaio da Mata Atlântica, ameaçado pela captura de filhotes e pelo desmatamento.",w:"Mata Atlântica da Bahia e de estados vizinhos."},
+{n:"Maracanã-verdadeira",s:"Primolius maracana",k:["#3fa34d","#3a5fb0","#2a7a37","#2b2b2b"],g:"p",r:1,t:"Capturado",d:"Pequena arara verde de mata, retirada da natureza para ser animal de estimação. A perda de mata também a ameaça.",w:"Matas e bordas de mata."},
+{n:"Arara-azul-de-lear",s:"Anodorhynchus leari",k:["#2a4fa3","#3a63b8","#1f3f87","#333333"],g:"p",r:0,t:"Ameaçado",d:"Ave azul e rara do sertão baiano. Foi alvo de traficantes e hoje depende de programas de conservação.",w:"Sertão da Bahia, região de Canudos."}
+];
+const G={all:"Todas",c:"Canoras",p:"Papagaios e araras",r:"Mata Atlântica e restinga"};
+let gf="all";
+const gl=b=>`<svg class="gl" viewBox="0 0 64 44" aria-hidden="true"><path d="M13 24L1 17l3 14z" fill="${b.k[2]}"/><ellipse cx="29" cy="26" rx="17" ry="11" fill="${b.k[0]}"/><ellipse cx="27" cy="25" rx="10" ry="6" fill="${b.k[2]}" opacity=".9"/><circle cx="46" cy="18" r="9" fill="${b.k[1]}"/><path d="M54 16l9 4-9 4z" fill="${b.k[3]}"/><circle cx="48.5" cy="16" r="1.6" fill="#fff"/><circle cx="48.9" cy="16" r=".8" fill="#111"/><path d="M27 37v5M33 37v5" stroke="#8a7f70" stroke-width="2" stroke-linecap="round"/></svg>`;
+function rb(){
+  const L=B.filter(b=>gf==="all"||(gf==="r"?b.r:b.g===gf));
+  $("#cnt").textContent=L.length+(L.length===1?" espécie":" espécies");
+  $("#birds").innerHTML=L.map((b,i)=>`<details style="--i:${i}"><summary>${gl(b)}<span><b>${b.n}</b><em>${b.s}</em></span><span class="chip${b.t==="Ameaçado"?" r":""}">${b.t}</span></summary><p>${b.d}</p><p class="mut">${b.w}</p><a class="ph" href="https://pt.wikipedia.org/w/index.php?search=${encodeURIComponent(b.s)}" target="_blank" rel="noopener">Ver fotos da espécie</a></details>`).join("");
+}
+$("#filters").innerHTML=Object.keys(G).map(k=>`<button data-g="${k}"${k===gf?' class="on" aria-pressed="true"':' aria-pressed="false"'}>${G[k]}</button>`).join("");
+$$("#filters button").forEach(x=>x.onclick=()=>{gf=x.dataset.g;$$("#filters button").forEach(y=>{y.classList.toggle("on",y===x);y.setAttribute("aria-pressed",y===x)});rb()});
+rb();
+
+const pl=$('#pledge');
+function rp(){const on=S.g('asas-pledge')==='1';pl.textContent=tr(on?'Compromisso assumido':'Assumir compromisso');pl.classList.toggle('done',on);pl.setAttribute('aria-pressed',on)}
+pl.onclick=()=>{S.s('asas-pledge',S.g('asas-pledge')==='1'?'0':'1');rp()};rp();
+$('#share').onclick=async()=>{
+  const d={title:'ave-ação',text:'Aprenda a combater o tráfico de aves em Salvador e Camaçari.'};if(/^https?:/.test(location.href))d.url=location.href;
+  try{if(navigator.share)await navigator.share(d);else flash('#share',(await copyText(d.text+(d.url?' '+d.url:'')))?'Texto copiado':'Não foi possível copiar')}catch(e){}
+};
+
+const Q=[
+ {q:"Capturar ave silvestre na natureza sem autorização é…",o:["Permitido se for só uma","Crime ambiental","Permitido em época de festa","Permitido se for filhote"],a:1,e:"É crime pela Lei de Crimes Ambientais, mesmo que seja uma só ave ou um filhote."},
+ {q:"O que indica que um pássaro canoro pode ter sido criado legalmente?",o:["Ser muito manso","Ter canto bonito","Anilha oficial no pé e documentação do criadouro","O vendedor jurar que é legal"],a:2,e:"Só a anilha oficial e os papéis do criadouro autorizado comprovam a origem."},
+ {q:"Você encontrou uma ave silvestre ferida. O que fazer?",o:["Criar em casa até melhorar","Deixar em local calmo e escuro e ligar para IBAMA ou Polícia Ambiental","Soltar em qualquer mata","Vender para um criador"],a:1,e:"Manter a ave quieta e pedir orientação aumenta as chances de recuperação."},
+ {q:"Por que comprar “só uma” ave ajuda o tráfico?",o:["Não ajuda em nada","Só afeta aves raras","A compra alimenta a demanda por novas capturas","Só afeta araras"],a:2,e:"Cada compra mantém o comércio ilegal lucrativo e estimula novas capturas."},
+ {q:"Qual é uma forma legal e amiga da natureza de curtir aves?",o:["Observação de aves","Armar alçapão no quintal","Comprar na feira sem nota","Trocar aves com vizinhos"],a:0,e:"Observar e fotografar aves livres encanta sem retirar nenhuma da natureza."}
+];
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let qi=0,sc=0,lk=false;
+function rq(){
+  lk=false;const q=Q[qi],box=$('#qz');
+  if(!q){
+    const best=Math.max(+S.g('asas-best')||0,sc);S.s('asas-best',best);
+    const m=sc===Q.length?'Guardião das aves!':sc===4?'Muito bem! Falta pouco para a nota máxima.':sc>=3?'Quase lá. Revise as dicas e tente de novo.':'Vale rever o conteúdo e tentar outra vez.';
+    box.innerHTML=`<div class="res"><h3>${sc} de ${Q.length} acertos</h3><p>${m}</p><p class="mut">Melhor resultado: ${best} de ${Q.length}</p><button class="btn" id="rs">Jogar de novo</button></div>`;
+    $('#rs').onclick=()=>{qi=0;sc=0;rq()};if(sc>=4)feathers();return;
+  }
+  box.innerHTML=`<div class="bar"><i style="--from:${qi/Q.length*100}%;--to:${(qi+1)/Q.length*100}%"></i></div><p class="mut">Pergunta ${qi+1} de ${Q.length}</p><h3>${q.q}</h3>`+sh(q.o.map((t,i)=>({t,i}))).map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')+'<div id="ex" aria-live="polite"></div>';
+  $$('.opt').forEach(b=>b.onclick=()=>{
+    if(lk)return;lk=true;const i=+b.dataset.i;if(i===q.a)sc++;
+    $$('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    $('#ex').innerHTML=`<div class="res"><p>${i===q.a?'Correto. ':'Não foi dessa vez. '}${q.e}</p><button class="btn" id="nx">${qi+1<Q.length?'Próxima pergunta':'Ver resultado'}</button></div>`;
+    $('#nx').onclick=()=>{qi++;rq()};$('#nx').scrollIntoView({block:'nearest',behavior:'smooth'});
+  });
+}
+rq();
+function feathers(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('div');c.className='fx';c.setAttribute('aria-hidden','true');const cols=['#1f9d6b','#f2c230','#d3322b','#2a4fa3','#f08a1c'];for(let i=0;i<30;i++){const f=document.createElement('i');f.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*.7).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--dx:${Math.round(Math.random()*90-45)}px`;c.appendChild(f)}document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}
+(()=>{const st=$('.steps');[...st.children].forEach((l,i)=>l.style.setProperty('--i',i));if('IntersectionObserver' in window)new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('lit');o.unobserve(x.target)}}),{threshold:.6}).observe(st);else st.classList.add('lit')})();
+const A={z:Math.min(1.5,Math.max(.9,+S.g('asas-z')||1)),hc:S.g('asas-hc')==='1',kid:S.g('ave-kid')==='1'};
+function applyA(){document.documentElement.style.setProperty('--z',A.z);document.documentElement.dataset.hc=A.hc?'1':'0';$('#hc').setAttribute('aria-pressed',A.hc);S.s('asas-z',A.z);S.s('asas-hc',A.hc?'1':'0')}
+function tp(o){$('#ap').hidden=!o;$('#ab').setAttribute('aria-expanded',o)}
+$('#ab').onclick=()=>tp($('#ap').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('.a11y'))tp(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tp(false)});
+$('#zm').onclick=()=>{A.z=Math.max(.9,+(A.z-.1).toFixed(1));applyA()};
+$('#zr').onclick=()=>{A.z=1;applyA()};
+$('#zp').onclick=()=>{A.z=Math.min(1.5,+(A.z+.1).toFixed(1));applyA()};
+$('#hc').onclick=()=>{A.hc=!A.hc;applyA()};
+const RT={toString:()=>tr('Ler esta tela em voz alta')};
+$('#rd').onclick=()=>{try{const s=speechSynthesis;if(s.speaking){s.cancel();$('#rd').textContent=RT;return}const u=new SpeechSynthesisUtterance($('.tab.on').innerText);u.lang='pt-BR';u.onend=()=>{$('#rd').textContent=RT};s.speak(u);$('#rd').textContent='Parar leitura'}catch(e){$('#rd').textContent='Leitura indisponível neste aparelho'}};
+function stopRead(){try{speechSynthesis.cancel()}catch(e){}$('#rd').textContent=RT}
+applyA();
+
+const P=[
+{n:'Parque Metropolitano de Pituaçu',c:'Salvador',e:'Lagoa, trilhas e áreas de mata.',a:'Podem aparecer sabiás, sanhaços e aves aquáticas.'},
+{n:'Parque Metropolitano Lagoas e Dunas do Abaeté',c:'Salvador',e:'Lagoas e dunas de restinga.',a:'Podem aparecer sabiá-da-praia e aves de áreas abertas.'},
+{n:'Parque da Cidade Joventino Silva',c:'Salvador',e:'Fragmento de Mata Atlântica urbano.',a:'Podem aparecer sanhaços, sabiás e outras aves de mata.'},
+{n:'Parque São Bartolomeu',c:'Salvador',e:'Mata Atlântica e trilhas.',a:'Podem aparecer aves de mata e de bordas de mata.'},
+{n:'APA Rio Capivara',c:'Camaçari',e:'Restinga, rio e mata do litoral norte.',a:'Podem aparecer aves de restinga e aves aquáticas.'},
+{n:'APA Lagoas de Guarajuba',c:'Camaçari',e:'Lagoas e restinga.',a:'Podem aparecer aves aquáticas e de áreas abertas.'},
+{n:'Barra do Jacuípe',c:'Camaçari',e:'Foz do rio com manguezal e praia.',a:'Podem aparecer garças e outras aves aquáticas.'}
+];
+$('#places').innerHTML=P.map(p=>`<div class="pl"><div><b>${p.n}</b><span>${p.c}. ${p.e}</span><em>${p.a}</em></div><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+', Bahia')}" target="_blank" rel="noopener" aria-label="Abrir ${p.n} no mapa">Abrir mapa</a></div>`).join('');
+
+const dv=id=>($('#'+id).value||'').trim()||'não informado';
+const dm=()=>`Denúncia de tráfico de aves silvestres\nO que vi: ${dv('d-t')}\nOnde: ${dv('d-o')}\nQuando: ${dv('d-q')}\nDescrição: ${dv('d-d')}\nRegião: Salvador e Camaçari, Bahia`;
+const dp=()=>{$('#d-p').textContent=dm()};
+['d-t','d-o','d-q','d-d'].forEach(i=>$('#'+i).addEventListener('input',dp));dp();
+$('#d-s').onclick=async()=>{const t=dm();try{if(navigator.share)await navigator.share({text:t});else openUrl('https://wa.me/?text='+encodeURIComponent(t))}catch(e){}};
+$('#d-c').onclick=async()=>flash('#d-c',(await copyText(dm()))?'Texto copiado':'Selecione o texto acima e copie');
+async function copyText(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+function flash(sel,msg){const b=$(sel);b.dataset.o=b.dataset.o||b.textContent;b.textContent=msg;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=b.dataset.o},2500)}
+function openUrl(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+const KH='Passarinho gosta de voar livre! Vamos aprender a proteger as aves da nossa cidade?',HP=$('#hp').textContent;
+const KF=['Passarinho de gaiola sente saudade da mata: ele precisa voar, cantar e brincar solto.','Muitos passarinhos ficam doentes quando são tirados da natureza.','As aves levam sementes de um lugar para outro e ajudam as árvores a crescer.','Quem compra passarinho da mata faz outras pessoas irem caçar mais.','Quando um passarinho é salvo, veterinários cuidam dele e depois ele volta para a mata.'];
+const KQ=[{q:'Passarinho de gaiola é feliz?',o:['Não: ele quer voar livre','Sim, adora ficar preso','Só se a gaiola for bonita','Só quando é de noite'],a:0,e:'Aves precisam voar, procurar comida e cantar na natureza.'},{q:'Onde o curió vive melhor?',o:['Na mata, solto','Numa gaiola','Numa caixa','Dentro de casa'],a:0,e:'A mata é a casa dele, com comida, árvores e outros curiós.'},{q:'Você viu alguém vendendo passarinhos da mata. O que fazer?',o:['Contar a um adulto para denunciar','Comprar um','Pegar um para soltar sozinho','Fingir que não viu'],a:0,e:'Um adulto pode ligar para os canais de denúncia e avisar quem pode ajudar.'},{q:'Como ver aves sem machucar?',o:['De longe, com binóculo e em silêncio','Pegando com a mão','Atraindo com comida','Correndo atrás delas'],a:0,e:'Observar de longe deixa a ave tranquila e livre.'}];
+const QP=Q.slice();
+function rf(a){const L=A.kid?KF:F,f=$('#fact');fi%=L.length;if(a){f.classList.remove('sw');void f.offsetWidth}f.textContent=tr(L[fi]);if(a)f.classList.add('sw')}
+function rh(){$('#hp').textContent=tr(A.kid?KH:HP)}
+function applyKid(){document.documentElement.dataset.kid=A.kid?'1':'0';$('#kid').setAttribute('aria-pressed',A.kid);Q.splice(0,Q.length,...(A.kid?KQ:QP));qi=0;sc=0;rq();rf();rh()}
+$('#kid').onclick=()=>{A.kid=!A.kid;S.s('ave-kid',A.kid?'1':'0');applyKid()};
+
+const T=[['Início','Home','Inicio'],['Aves','Birds',''],['Observe','Watch','Observar'],['Casos','Cases',''],['Denuncie','Report','Denunciar'],
+['Ave silvestre é da natureza, não de gaiola. Aprenda a reconhecer, evitar e denunciar o tráfico de aves.','Wild birds belong in nature, not in cages. Learn to recognize, avoid and report bird trafficking.','Las aves silvestres pertenecen a la naturaleza, no a una jaula. Aprende a reconocer, evitar y denunciar el tráfico de aves.'],
+[KH,'Birds love to fly free! Let’s learn to protect the birds of our city.','¡A los pajaritos les encanta volar libres! ¿Aprendemos a proteger las aves de nuestra ciudad?'],
+['Outro fato','Another fact','Otro dato'],['Por onde a ave passa','The bird’s journey','El recorrido del ave'],
+['Captura na mata','Captured in the forest','Captura en el bosque'],['Transporte escondido','Hidden transport','Transporte oculto'],['Venda em feira ou internet','Sold at markets or online','Venta en ferias o por internet'],['Comprador, o elo que você pode quebrar','The buyer: the link you can break','El comprador: el eslabón que tú puedes romper'],
+['Muitas aves morrem no caminho. Sem compradores, o ciclo perde força: o último elo é você.','Many birds die along the way. Without buyers the cycle weakens: the last link is you.','Muchas aves mueren en el camino. Sin compradores, el ciclo se debilita: el último eslabón eres tú.'],
+['Faça sua parte','Do your part','Haz tu parte'],['Prometa não comprar ave retirada da natureza e denunciar quando vir a venda.','Promise not to buy birds taken from the wild, and to report when you see them for sale.','Prométete no comprar aves sacadas de la naturaleza y denunciar cuando veas su venta.'],
+['Convidar um amigo','Invite a friend','Invitar a un amigo'],['Assumir compromisso','Make the pledge','Asumir el compromiso'],['Compromisso assumido','Pledge made','Compromiso asumido'],
+['Viu algo? Denuncie.','See something? Report it.','¿Viste algo? Denuncia.'],['Você não precisa se identificar em todos os canais. Não confronte vendedores: seu papel é avisar quem pode agir.','You don’t need to give your name on every channel. Don’t confront sellers: your role is to alert those who can act.','No tienes que identificarte en todos los canales. No te enfrentes a los vendedores: tu papel es avisar a quien puede actuar.'],
+['Linha Verde do IBAMA','IBAMA Green Line (federal)','Línea Verde del IBAMA (federal)'],['Disque-Denúncia (Bahia)','Crime tip line (Bahia)','Línea de denuncias (Bahía)'],
+['Polícia Militar, para flagrante. Peça a Coppa (Polícia Ambiental), que atende Salvador e a região metropolitana.','Military Police, for crimes in progress. Ask for Coppa (environmental police), which serves Salvador and the metro area.','Policía Militar, para flagrante. Pide a la Coppa (policía ambiental), que atiende Salvador y la región metropolitana.'],
+['Acessibilidade','Accessibility','Accesibilidad'],['Texto','Text',''],['Idioma','Language',''],['Modo criança','Kids mode','Modo niños'],['Alto contraste','High contrast',''],['Ler esta tela em voz alta','Read this screen aloud','Leer esta pantalla en voz alta'],
+[F[0],'Songbirds such as the curió and the saffron finch may only be kept at home if they come from an authorized breeder, with an official leg band.','Las aves canoras, como el curió y el canario de la tierra, solo pueden criarse en casa si vienen de un criadero autorizado, con anilla oficial.'],
+[F[1],'Many birds die in transport, hidden in boxes, tubes and luggage with no ventilation.','Muchas aves mueren durante el transporte, escondidas en cajas, tubos y equipajes sin ventilación.'],
+[F[2],'Birds spread seeds and control insects. Every bird taken from the wild is missed by the Atlantic Forest and the restinga.','Las aves dispersan semillas y controlan insectos. Cada ave sacada de la naturaleza hace falta a la Mata Atlántica y a la restinga.'],
+[F[3],'Buying “just one” bird feeds demand: where there are buyers, there are people who capture.','Comprar “solo una” ave alimenta la demanda: donde hay compradores, hay quien capture.'],
+[F[4],'Not every seized bird can return to the wild. It is first assessed at a wildlife screening center.','No toda ave decomisada puede volver a la naturaleza. Primero se evalúa en un centro de triaje de fauna silvestre.']];
+T.forEach(r=>{D.en[r[0]]=r[1];D.es[r[0]]=r[2]});
+const SK=new Set(['fact','pledge','hp','rd']),TX=new WeakMap();
+function applyLang(){
+  document.documentElement.lang=LANG==='pt'?'pt-BR':LANG;
+  $$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const p=n.parentNode;if(SK.has(p.id)||/^(SCRIPT|STYLE|PRE|TEXTAREA|NOSCRIPT|OPTION)$/.test(p.nodeName)||p.closest('#birds,#places,#qz,#cases,#stats'))continue;
+    if(!TX.has(n)){const t=n.nodeValue.trim();if(!t)continue;TX.set(n,[n.nodeValue,t])}
+    const [o,t]=TX.get(n),r=tr(t);n.nodeValue=r===t?o:o.replace(t,r)}
+  $('#rd').textContent=RT;rf();rh();rp();
+}
+$$('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;S.s('ave-lang',LANG);applyLang()});
+
+const U1='https://www.correio24horas.com.br/minha-bahia/',UI='https://www.ba.gov.br/inema/noticias/2026-03/93204/cetas-do-resgate-reabilitacao-o-caminho-de-volta-natureza';
+const ST=[{n:'2,7 mil+',t:'aves silvestres resgatadas na Bahia em oito meses de 2025, segundo a Coppa, a Polícia Ambiental da PM.',u:U1+'veja-quais-sao-as-especies-de-aves-silvestres-mais-apreendidas-na-bahia-0925',s:'Jornal Correio, set. 2025'},
+{n:'1.106',t:'aves apreendidas em 17 operações em Salvador e região metropolitana nos dois meses anteriores a setembro de 2025.',u:U1+'veja-quais-sao-as-especies-de-aves-silvestres-mais-apreendidas-na-bahia-0925',s:'Jornal Correio, set. 2025'},
+{n:'Top 3',t:'Papa-capim, canário-da-terra e cardeal são as mais cobiçadas, segundo a Coppa. Torneios de canto com prêmio em dinheiro aumentam a procura.',u:U1+'veja-quais-sao-as-especies-de-aves-silvestres-mais-apreendidas-na-bahia-0925',s:'Jornal Correio, set. 2025'},
+{n:'58 mil+',t:'animais silvestres, de todos os grupos, chegaram aos CETAS do Inema entre 2021 e 2025. Muitos voltam à natureza depois de reabilitados.',u:UI,s:'Inema, mar. 2026'}];
+const CS=[{d:'26 out. 2025',p:'Camaçari e Dias d’Ávila',t:'A Coppa resgatou 105 aves vendidas em feiras livres das duas cidades. Em Camaçari, duas pessoas foram presas; havia dezenas de papa-capins, além de coleiros, graúnas e um azulão.',u:U1+'mais-de-100-aves-silvestres-sao-resgatadas-na-regiao-metropolitana-de-salvador-1025',s:'Jornal Correio'},
+{d:'3 ago. 2025',p:'Camaçari',t:'Em operação da Coppa no Centro Comercial, cerca de 48 aves foram resgatadas e sete homens foram levados à delegacia.',u:U1+'sete-homens-sao-detidos-e-aves-silvestres-sao-resgatadas-em-comercio-irregular-na-rms-0825',s:'Jornal Correio'},
+{d:'30 ago. 2025',p:'Candeias',t:'Mais de 70 aves foram apreendidas na fiscalização da Coppa e seguiram para um centro de triagem, onde recebem cuidados antes da soltura.',u:U1+'mais-de-70-aves-silvestres-sao-apreendidas-em-candeias-0925',s:'Jornal Correio'},
+{d:'20 mar. 2026',p:'Bahia, CETAS do Inema',t:'O Inema devolveu 50 animais à natureza, vindos de apreensões, resgates e entregas voluntárias. As solturas são semanais, em áreas avaliadas para cada espécie.',u:UI,s:'Inema'},
+{d:'nov. 2026',p:'Feira de Santana',t:'Operação da Polícia Civil com o Ibama apreendeu 392 animais silvestres que seriam vendidos em feira de rua. Vinte e três suspeitos foram detidos e os animais foram para o CETAS do Ibama.',u:'https://www.correio24horas.com.br/bahia/operacao-apreende-392-animais-silvestres-em-feira-de-rua-na-bahia-23-suspeitos-sao-detidos-1126',s:'Jornal Correio'}];
+$('#stats').innerHTML=ST.map(x=>`<div class='st'><b>${x.n}</b><span>${x.t}</span><a href='${x.u}' target='_blank' rel='noopener'>${x.s}</a></div>`).join('');
+$('#cases').innerHTML=CS.map(x=>`<div class='st'><em>${x.d}. ${x.p}</em><span>${x.t}</span><a href='${x.u}' target='_blank' rel='noopener'>Ler a matéria: ${x.s}</a></div>`).join('');
+
+applyKid();applyLang();
+</script>
+</body>
+</html>
