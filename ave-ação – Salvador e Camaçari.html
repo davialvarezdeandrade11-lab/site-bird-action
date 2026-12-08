@@ -159,10 +159,25 @@ main{zoom:var(--z,1)}
 .call.m b{font-size:17px;word-break:break-all}
 [data-kid='1'] body{font-size:18px}
 [data-kid='1'] .opt,[data-kid='1'] .btn{border-radius:22px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.cols{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.link.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#bs{margin-top:12px}
+.bt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.ph{display:block;margin-bottom:10px}
+.bod{display:flex;gap:14px;align-items:flex-start}
+.bod .gl{width:72px;height:54px}
+.bod em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.bod p{margin:6px 0 0}
+.bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bg{border:1px dashed var(--line);border-radius:14px;padding:10px 6px;text-align:center;opacity:.6}
+.bg.on{border:1px solid var(--acc);background:var(--accs);opacity:1}
+.bg b{display:block;font-size:13px}
+.bg span{font-size:11px;color:var(--mut)}
 </style>
 </head>
 <body>
-<div class="a11y"><button class="ab" id="ab" aria-label="Acessibilidade" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></button><div class="ap" id="ap" hidden><b>Acessibilidade</b><div class="row"><span>Texto</span><button id="zm" aria-label="Diminuir texto">A−</button><button id="zr" aria-label="Tamanho normal do texto">A</button><button id="zp" aria-label="Aumentar texto">A+</button></div><div class="row"><span>Idioma</span><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button></div><button class="tg" id="kid" aria-pressed="false">Modo criança</button><button class="tg" id="hc" aria-pressed="false">Alto contraste</button><button class="tg" id="rd">Ler esta tela em voz alta</button></div></div>
+<div class="a11y"><button class="ab" id="ab" aria-label="Acessibilidade" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/></svg></button><div class="ap" id="ap" hidden><b>Acessibilidade</b><div class="row"><span>Texto</span><button id="zm" aria-label="Diminuir texto">A−</button><button id="zr" aria-label="Tamanho normal do texto">A</button><button id="zp" aria-label="Aumentar texto">A+</button></div><div class="row"><span>Tema</span><button data-th="auto" aria-pressed="true">Auto</button><button data-th="light" aria-pressed="false">Claro</button><button data-th="dark" aria-pressed="false">Escuro</button></div><div class="row"><span>Idioma</span><button data-l="pt" aria-pressed="true">PT</button><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button></div><button class="tg" id="kid" aria-pressed="false">Modo criança</button><button class="tg" id="hc" aria-pressed="false">Alto contraste</button><button class="tg" id="rd">Ler esta tela em voz alta</button></div></div>
 <noscript><p style="padding:24px">Ative o JavaScript para usar o ave-ação.</p></noscript>
 <main>
 
@@ -175,6 +190,8 @@ main{zoom:var(--z,1)}
   </header>
 
   <div class="fact"><p id="fact" aria-live="polite"></p><button class="link" id="nf">Outro fato</button></div>
+
+  <div class="sec" id="bod"></div>
 
   <div class="sec">
     <h2>Por onde a ave passa</h2>
@@ -189,6 +206,13 @@ main{zoom:var(--z,1)}
   </div>
 
   <div class="sec">
+    <h2>Seu progresso</h2>
+    <p id="prog"></p>
+    <h3>Conquistas</h3>
+    <div class="bgs" id="badges"></div>
+  </div>
+
+  <div class="sec">
     <h2>Faça sua parte</h2>
     <p>Prometa não comprar ave retirada da natureza e denunciar quando vir a venda.</p>
     <button class="btn" id="pledge"></button>
@@ -200,6 +224,8 @@ main{zoom:var(--z,1)}
 <section id="t-aves" class="tab">
   <h2>Aves mais visadas</h2>
   <p class="mut">Toque em uma ave para saber mais. Os desenhos mostram as cores aproximadas de cada espécie; para ver fotos reais, use “Ver fotos da espécie”. Todas são protegidas por lei quando retiradas da natureza, e a ocorrência varia conforme o ambiente.</p>
+  <details class="idf" id="idf"><summary><span><b>Qual ave é essa?</b></span></summary><p>Toque na cor principal que você viu.</p><div class="cols" id="cols"></div><div class="cols" id="idr"></div></details>
+  <input class="fld" id="bs" type="search" placeholder="Buscar ave" aria-label="Buscar ave">
   <div class="filters" id="filters"></div>
   <p class="mut" id="cnt"></p>
   <div id="birds"></div>
@@ -221,6 +247,8 @@ main{zoom:var(--z,1)}
 <section id="t-quiz" class="tab">
   <h2>Teste seus conhecimentos</h2>
   <div id="qz"></div>
+  <h3 style="margin-top:34px">Mitos e verdades</h3>
+  <div id="myth"></div>
 </section>
 
 <section id="t-casos" class="tab">
@@ -243,7 +271,7 @@ main{zoom:var(--z,1)}
   <a class="call" href="tel:08000711400"><div><b>0800 071 1400</b><span>Disque Denúncia do Inema</span></div></a>
   <a class="call m" href="mailto:denuncia@inema.ba.gov.br"><div><b>denuncia@inema.ba.gov.br</b><span>E-mail de denúncias do Inema</span></div></a>
   <a class="call" href="tel:+557131184267"><div><b>(71) 3118-4267</b><span>Inema, em Salvador. Segunda a sexta, 8h30 às 12h30 e 13h30 às 17h30</span></div></a>
-  <p class="mut" style="margin-top:12px">Segundo o Inema, a entrega voluntária de animal silvestre é isenta de sanções. Não consegui confirmar telefones das prefeituras de Salvador e Camaçari; procure a secretaria de meio ambiente no site de cada prefeitura. Contatos conferidos em fontes oficiais em dezembro de 2026.</p>
+  <p class="mut" style="margin-top:12px">Segundo o Inema, a entrega voluntária de animal silvestre é isenta de sanções. Os telefones das prefeituras de Salvador e Camaçari não foram confirmados; procure a secretaria de meio ambiente no site de cada prefeitura. Contatos conferidos em fontes oficiais em dezembro de 2026.</p>
 
   <h3 style="margin-top:28px">Monte sua denúncia</h3>
   <p class="mut">O texto fica só no seu aparelho. Depois você copia, compartilha pelo canal que preferir ou lê durante a ligação.</p>
@@ -298,13 +326,17 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const S={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 var LANG=['en','es'].includes(S.g('ave-lang'))?S.g('ave-lang'):'pt',D={en:{},es:{}};
-function tr(s){return LANG==='pt'?s:D[LANG][s]||s}
+function tr(s){if(LANG==='pt')return s;const d=D[LANG];if(d[s])return d[s];for(const k in d)if(k.length>13&&s.startsWith(k)&&d[k])return d[k];return s}
+function pick(pt,en,es){return LANG==='en'?en:LANG==='es'?es:pt}
+var INIT=0,FL={},SEEN=[];try{FL=JSON.parse(S.g('ave-fl')||'{}')||{}}catch(e){}try{SEEN=JSON.parse(S.g('ave-seen')||'[]')||[]}catch(e){}
+function setF(k,v){FL[k]=v===undefined?1:v;S.s('ave-fl',JSON.stringify(FL));if(INIT)badges()}
+function trackTab(id){const t=FL.tabs||[];if(!t.includes(id)){t.push(id);setF('tabs',t)}}
 const TABS=['inicio','aves','obs','quiz','casos','agir'];
 const hid=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'inicio'};
 function show(id){
   $$('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+id));
   $$('nav button').forEach(b=>{const on=b.dataset.t===id;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  window.scrollTo(0,0);
+  window.scrollTo(0,0);trackTab(id);
 }
 function go(id){if(!location.hash||hid()!==id)location.hash=id;else window.scrollTo(0,0)}
 addEventListener('hashchange',()=>{show(hid());stopRead()});
@@ -340,24 +372,36 @@ const B=[
 {n:"Maracanã-verdadeira",s:"Primolius maracana",k:["#3fa34d","#3a5fb0","#2a7a37","#2b2b2b"],g:"p",r:1,t:"Capturado",d:"Pequena arara verde de mata, retirada da natureza para ser animal de estimação. A perda de mata também a ameaça.",w:"Matas e bordas de mata."},
 {n:"Arara-azul-de-lear",s:"Anodorhynchus leari",k:["#2a4fa3","#3a63b8","#1f3f87","#333333"],g:"p",r:0,t:"Ameaçado",d:"Ave azul e rara do sertão baiano. Foi alvo de traficantes e hoje depende de programas de conservação.",w:"Sertão da Bahia, região de Canudos."}
 ];
-const G={all:"Todas",c:"Canoras",p:"Papagaios e araras",r:"Mata Atlântica e restinga"};
+const G={all:"Todas",c:"Canoras",p:"Papagaios e araras",r:"Mata Atlântica e restinga",t:"Ameaçadas"};
 let gf="all";
 const gl=b=>`<svg class="gl" viewBox="0 0 64 44" aria-hidden="true"><path d="M13 24L1 17l3 14z" fill="${b.k[2]}"/><ellipse cx="29" cy="26" rx="17" ry="11" fill="${b.k[0]}"/><ellipse cx="27" cy="25" rx="10" ry="6" fill="${b.k[2]}" opacity=".9"/><circle cx="46" cy="18" r="9" fill="${b.k[1]}"/><path d="M54 16l9 4-9 4z" fill="${b.k[3]}"/><circle cx="48.5" cy="16" r="1.6" fill="#fff"/><circle cx="48.9" cy="16" r=".8" fill="#111"/><path d="M27 37v5M33 37v5" stroke="#8a7f70" stroke-width="2" stroke-linecap="round"/></svg>`;
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+B.forEach((b,i)=>b.i=i);
+const bn=b=>LANG==='en'?`${BN[b.i]} (${b.n.split(' (')[0]})`:b.n;
+const bd=b=>LANG==='en'?BT[b.i][0]:LANG==='es'?BT[b.i][2]:b.d;
+const bw=b=>LANG==='en'?BT[b.i][1]:LANG==='es'?BT[b.i][3]:b.w;
 function rb(){
-  const L=B.filter(b=>gf==="all"||(gf==="r"?b.r:b.g===gf));
-  $("#cnt").textContent=L.length+(L.length===1?" espécie":" espécies");
-  $("#birds").innerHTML=L.map((b,i)=>`<details style="--i:${i}"><summary>${gl(b)}<span><b>${b.n}</b><em>${b.s}</em></span><span class="chip${b.t==="Ameaçado"?" r":""}">${b.t}</span></summary><p>${b.d}</p><p class="mut">${b.w}</p><a class="ph" href="https://pt.wikipedia.org/w/index.php?search=${encodeURIComponent(b.s)}" target="_blank" rel="noopener">Ver fotos da espécie</a></details>`).join("");
+  const q=nz($('#bs').value.trim());
+  const L=B.filter(b=>(gf==='all'||(gf==='r'?b.r:gf==='t'?b.t==='Ameaçado':b.g===gf))&&(!q||nz(b.n+' '+b.s+' '+BN[b.i]).includes(q)));
+  $('#cnt').textContent=L.length+' '+(L.length===1?pick('espécie','species','especie'):pick('espécies','species','especies'));
+  $('#birds').innerHTML=L.map((b,i)=>{const sn=SEEN.includes(b.s);return `<details style='--i:${i}'><summary>${gl(b)}<span><b>${bn(b)}</b><em>${b.s}</em></span><span class='chip${b.t==='Ameaçado'?' r':''}'>${tr(b.t)}</span></summary><p>${bd(b)}</p><p class='mut'>${bw(b)}</p><a class='ph' href='https://${pick('pt','en','es')}.wikipedia.org/w/index.php?search=${encodeURIComponent(b.s)}' target='_blank' rel='noopener'>${tr('Ver fotos da espécie')}</a><div class='bt'><button class='link' data-a='seen' data-i='${b.i}' aria-pressed='${sn}'>${tr(sn?'Já vi esta ave':'Marcar como vista')}</button><button class='link' data-a='say' data-i='${b.i}'>${tr('Ouvir')}</button><button class='link' data-a='shr' data-i='${b.i}'>${tr('Compartilhar')}</button></div></details>`}).join('');
 }
-$("#filters").innerHTML=Object.keys(G).map(k=>`<button data-g="${k}"${k===gf?' class="on" aria-pressed="true"':' aria-pressed="false"'}>${G[k]}</button>`).join("");
-$$("#filters button").forEach(x=>x.onclick=()=>{gf=x.dataset.g;$$("#filters button").forEach(y=>{y.classList.toggle("on",y===x);y.setAttribute("aria-pressed",y===x)});rb()});
-rb();
+function rfl(){$('#filters').innerHTML=Object.keys(G).map(k=>`<button data-g='${k}' class='${k===gf?'on':''}' aria-pressed='${k===gf}'>${tr(G[k])}</button>`).join('')}
+$('#filters').onclick=e=>{const x=e.target.closest('button');if(!x)return;gf=x.dataset.g;rfl();rb()};
+$('#bs').oninput=rb;
+async function shr(t,el){setF('share');try{if(navigator.share)await navigator.share({title:'ave-ação',text:t});else flash(el,(await copyText(t))?tr('Texto copiado'):tr('Não foi possível copiar'))}catch(e){}}
+$('#birds').onclick=e=>{const x=e.target.closest('button[data-a]');if(!x)return;const b=B[+x.dataset.i],a=x.dataset.a;
+  if(a==='seen'){const k=SEEN.indexOf(b.s);if(k<0)SEEN.push(b.s);else SEEN.splice(k,1);S.s('ave-seen',JSON.stringify(SEEN));x.textContent=tr(k<0?'Já vi esta ave':'Marcar como vista');x.setAttribute('aria-pressed',k<0);rprog()}
+  else if(a==='say'){try{const s=speechSynthesis;if(s.speaking){s.cancel();return}const u=new SpeechSynthesisUtterance(bn(b)+'. '+bd(b));u.lang=pick('pt-BR','en-US','es-ES');s.speak(u)}catch(err){}}
+  else shr(`${bn(b)} (${b.s}): ${bd(b)}`,x)};
 
 const pl=$('#pledge');
 function rp(){const on=S.g('asas-pledge')==='1';pl.textContent=tr(on?'Compromisso assumido':'Assumir compromisso');pl.classList.toggle('done',on);pl.setAttribute('aria-pressed',on)}
 pl.onclick=()=>{S.s('asas-pledge',S.g('asas-pledge')==='1'?'0':'1');rp()};rp();
 $('#share').onclick=async()=>{
-  const d={title:'ave-ação',text:'Aprenda a combater o tráfico de aves em Salvador e Camaçari.'};if(/^https?:/.test(location.href))d.url=location.href;
-  try{if(navigator.share)await navigator.share(d);else flash('#share',(await copyText(d.text+(d.url?' '+d.url:'')))?'Texto copiado':'Não foi possível copiar')}catch(e){}
+  const d={title:'ave-ação',text:pick('Aprenda a combater o tráfico de aves em Salvador e Camaçari.','Learn how to fight bird trafficking in Salvador and Camaçari.','Aprende a combatir el tráfico de aves en Salvador y Camaçari.')};if(/^https?:/.test(location.href))d.url=location.href;
+  setF('share');
+  try{if(navigator.share)await navigator.share(d);else flash('#share',(await copyText(d.text+(d.url?' '+d.url:'')))?tr('Texto copiado'):tr('Não foi possível copiar'))}catch(e){}
 };
 
 const Q=[
@@ -369,23 +413,24 @@ const Q=[
 ];
 const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 let qi=0,sc=0,lk=false;
-function rq(){
-  lk=false;const q=Q[qi],box=$('#qz');
+function rq(nf){
+  lk=false;const q=Q[qi],box=$('#qz'),n=Q.length,tq=LANG==='pt'||!q?null:(A.kid?KQT:QT)[qi][LANG==='en'?0:1];
   if(!q){
-    const best=Math.max(+S.g('asas-best')||0,sc);S.s('asas-best',best);
-    const m=sc===Q.length?'Guardião das aves!':sc===4?'Muito bem! Falta pouco para a nota máxima.':sc>=3?'Quase lá. Revise as dicas e tente de novo.':'Vale rever o conteúdo e tentar outra vez.';
-    box.innerHTML=`<div class="res"><h3>${sc} de ${Q.length} acertos</h3><p>${m}</p><p class="mut">Melhor resultado: ${best} de ${Q.length}</p><button class="btn" id="rs">Jogar de novo</button></div>`;
-    $('#rs').onclick=()=>{qi=0;sc=0;rq()};if(sc>=4)feathers();return;
+    const best=Math.max(+S.g('asas-best')||0,sc);S.s('asas-best',best);badges();
+    const m=sc===n?tr('Guardião das aves!'):sc===4?tr('Muito bem! Falta pouco para a nota máxima.'):sc>=3?tr('Quase lá. Revise as dicas e tente de novo.'):tr('Vale rever o conteúdo e tentar outra vez.');
+    box.innerHTML=`<div class='res'><h3>${pick(`${sc} de ${n} acertos`,`${sc} of ${n} correct`,`${sc} de ${n} aciertos`)}</h3><p>${m}</p><p class='mut'>${pick('Melhor resultado','Best score','Mejor resultado')}: ${best} / ${n}</p><button class='btn' id='rs'>${tr('Jogar de novo')}</button><button class='btn alt' id='rsh'>${tr('Compartilhar resultado')}</button></div>`;
+    $('#rs').onclick=()=>{qi=0;sc=0;rq()};
+    $('#rsh').onclick=e=>shr(pick(`Acertei ${sc} de ${n} no quiz do ave-ação sobre tráfico de aves.`,`I got ${sc} of ${n} on the ave-ação bird trafficking quiz.`,`Acerté ${sc} de ${n} en el quiz de ave-ação sobre tráfico de aves.`),e.currentTarget);
+    if(sc>=4&&!nf)feathers();return;
   }
-  box.innerHTML=`<div class="bar"><i style="--from:${qi/Q.length*100}%;--to:${(qi+1)/Q.length*100}%"></i></div><p class="mut">Pergunta ${qi+1} de ${Q.length}</p><h3>${q.q}</h3>`+sh(q.o.map((t,i)=>({t,i}))).map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')+'<div id="ex" aria-live="polite"></div>';
+  box.innerHTML=`<div class='bar'><i style='--from:${qi/n*100}%;--to:${(qi+1)/n*100}%'></i></div><p class='mut'>${pick(`Pergunta ${qi+1} de ${n}`,`Question ${qi+1} of ${n}`,`Pregunta ${qi+1} de ${n}`)}</p><h3>${tq?tq[0]:q.q}</h3>`+sh(q.o.map((t,i)=>({t:tq?tq[1][i]:t,i}))).map(o=>`<button class='opt' data-i='${o.i}'>${o.t}</button>`).join('')+'<div id="ex" aria-live="polite"></div>';
   $$('.opt').forEach(b=>b.onclick=()=>{
     if(lk)return;lk=true;const i=+b.dataset.i;if(i===q.a)sc++;
     $$('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
-    $('#ex').innerHTML=`<div class="res"><p>${i===q.a?'Correto. ':'Não foi dessa vez. '}${q.e}</p><button class="btn" id="nx">${qi+1<Q.length?'Próxima pergunta':'Ver resultado'}</button></div>`;
+    $('#ex').innerHTML=`<div class='res'><p>${tr(i===q.a?'Correto.':'Não foi dessa vez.')} ${tq?tq[2]:q.e}</p><button class='btn' id='nx'>${tr(qi+1<n?'Próxima pergunta':'Ver resultado')}</button></div>`;
     $('#nx').onclick=()=>{qi++;rq()};$('#nx').scrollIntoView({block:'nearest',behavior:'smooth'});
   });
 }
-rq();
 function feathers(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('div');c.className='fx';c.setAttribute('aria-hidden','true');const cols=['#1f9d6b','#f2c230','#d3322b','#2a4fa3','#f08a1c'];for(let i=0;i<30;i++){const f=document.createElement('i');f.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*.7).toFixed(2)}s;animation-duration:${(2.2+Math.random()*1.6).toFixed(2)}s;--r:${Math.round(Math.random()*720-360)}deg;--dx:${Math.round(Math.random()*90-45)}px`;c.appendChild(f)}document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}
 (()=>{const st=$('.steps');[...st.children].forEach((l,i)=>l.style.setProperty('--i',i));if('IntersectionObserver' in window)new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('lit');o.unobserve(x.target)}}),{threshold:.6}).observe(st);else st.classList.add('lit')})();
 const A={z:Math.min(1.5,Math.max(.9,+S.g('asas-z')||1)),hc:S.g('asas-hc')==='1',kid:S.g('ave-kid')==='1'};
@@ -399,7 +444,7 @@ $('#zr').onclick=()=>{A.z=1;applyA()};
 $('#zp').onclick=()=>{A.z=Math.min(1.5,+(A.z+.1).toFixed(1));applyA()};
 $('#hc').onclick=()=>{A.hc=!A.hc;applyA()};
 const RT={toString:()=>tr('Ler esta tela em voz alta')};
-$('#rd').onclick=()=>{try{const s=speechSynthesis;if(s.speaking){s.cancel();$('#rd').textContent=RT;return}const u=new SpeechSynthesisUtterance($('.tab.on').innerText);u.lang='pt-BR';u.onend=()=>{$('#rd').textContent=RT};s.speak(u);$('#rd').textContent='Parar leitura'}catch(e){$('#rd').textContent='Leitura indisponível neste aparelho'}};
+$('#rd').onclick=()=>{try{const s=speechSynthesis;if(s.speaking){s.cancel();$('#rd').textContent=RT;return}const u=new SpeechSynthesisUtterance($('.tab.on').innerText);u.lang=pick('pt-BR','en-US','es-ES');u.onend=()=>{$('#rd').textContent=RT};s.speak(u);$('#rd').textContent=tr('Parar leitura')}catch(e){$('#rd').textContent=tr('Leitura indisponível neste aparelho')}};
 function stopRead(){try{speechSynthesis.cancel()}catch(e){}$('#rd').textContent=RT}
 applyA();
 
@@ -412,22 +457,22 @@ const P=[
 {n:'APA Lagoas de Guarajuba',c:'Camaçari',e:'Lagoas e restinga.',a:'Podem aparecer aves aquáticas e de áreas abertas.'},
 {n:'Barra do Jacuípe',c:'Camaçari',e:'Foz do rio com manguezal e praia.',a:'Podem aparecer garças e outras aves aquáticas.'}
 ];
-$('#places').innerHTML=P.map(p=>`<div class="pl"><div><b>${p.n}</b><span>${p.c}. ${p.e}</span><em>${p.a}</em></div><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+', Bahia')}" target="_blank" rel="noopener" aria-label="Abrir ${p.n} no mapa">Abrir mapa</a></div>`).join('');
+function rpl(){$('#places').innerHTML=P.map((p,i)=>{const t=PTT[i];return `<div class='pl'><div><b>${p.n}</b><span>${p.c}. ${pick(p.e,t[0],t[2])}</span><em>${pick(p.a,t[1],t[3])}</em></div><a href='https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+', Bahia')}' target='_blank' rel='noopener' aria-label='${tr('Abrir mapa')}: ${p.n}'>${tr('Abrir mapa')}</a></div>`}).join('')}
 
 const dv=id=>($('#'+id).value||'').trim()||'não informado';
 const dm=()=>`Denúncia de tráfico de aves silvestres\nO que vi: ${dv('d-t')}\nOnde: ${dv('d-o')}\nQuando: ${dv('d-q')}\nDescrição: ${dv('d-d')}\nRegião: Salvador e Camaçari, Bahia`;
 const dp=()=>{$('#d-p').textContent=dm()};
 ['d-t','d-o','d-q','d-d'].forEach(i=>$('#'+i).addEventListener('input',dp));dp();
 $('#d-s').onclick=async()=>{const t=dm();try{if(navigator.share)await navigator.share({text:t});else openUrl('https://wa.me/?text='+encodeURIComponent(t))}catch(e){}};
-$('#d-c').onclick=async()=>flash('#d-c',(await copyText(dm()))?'Texto copiado':'Selecione o texto acima e copie');
+$('#d-c').onclick=async()=>flash('#d-c',(await copyText(dm()))?tr('Texto copiado'):tr('Selecione o texto acima e copie'));
 async function copyText(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
-function flash(sel,msg){const b=$(sel);b.dataset.o=b.dataset.o||b.textContent;b.textContent=msg;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=b.dataset.o},2500)}
+function flash(sel,msg){const b=typeof sel==='string'?$(sel):sel;b.dataset.o=b.dataset.o||b.textContent;b.textContent=msg;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=b.dataset.o},2500)}
 function openUrl(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 const KH='Passarinho gosta de voar livre! Vamos aprender a proteger as aves da nossa cidade?',HP=$('#hp').textContent;
 const KF=['Passarinho de gaiola sente saudade da mata: ele precisa voar, cantar e brincar solto.','Muitos passarinhos ficam doentes quando são tirados da natureza.','As aves levam sementes de um lugar para outro e ajudam as árvores a crescer.','Quem compra passarinho da mata faz outras pessoas irem caçar mais.','Quando um passarinho é salvo, veterinários cuidam dele e depois ele volta para a mata.'];
 const KQ=[{q:'Passarinho de gaiola é feliz?',o:['Não: ele quer voar livre','Sim, adora ficar preso','Só se a gaiola for bonita','Só quando é de noite'],a:0,e:'Aves precisam voar, procurar comida e cantar na natureza.'},{q:'Onde o curió vive melhor?',o:['Na mata, solto','Numa gaiola','Numa caixa','Dentro de casa'],a:0,e:'A mata é a casa dele, com comida, árvores e outros curiós.'},{q:'Você viu alguém vendendo passarinhos da mata. O que fazer?',o:['Contar a um adulto para denunciar','Comprar um','Pegar um para soltar sozinho','Fingir que não viu'],a:0,e:'Um adulto pode ligar para os canais de denúncia e avisar quem pode ajudar.'},{q:'Como ver aves sem machucar?',o:['De longe, com binóculo e em silêncio','Pegando com a mão','Atraindo com comida','Correndo atrás delas'],a:0,e:'Observar de longe deixa a ave tranquila e livre.'}];
 const QP=Q.slice();
-function rf(a){const L=A.kid?KF:F,f=$('#fact');fi%=L.length;if(a){f.classList.remove('sw');void f.offsetWidth}f.textContent=tr(L[fi]);if(a)f.classList.add('sw')}
+function rf(a){const L=A.kid?KF:F,f=$('#fact');fi%=L.length;if(a){f.classList.remove('sw');void f.offsetWidth}f.textContent=A.kid&&LANG!=='pt'?KFT[fi][LANG==='en'?0:1]:tr(L[fi]);if(a)f.classList.add('sw')}
 function rh(){$('#hp').textContent=tr(A.kid?KH:HP)}
 function applyKid(){document.documentElement.dataset.kid=A.kid?'1':'0';$('#kid').setAttribute('aria-pressed',A.kid);Q.splice(0,Q.length,...(A.kid?KQ:QP));qi=0;sc=0;rq();rf();rh()}
 $('#kid').onclick=()=>{A.kid=!A.kid;S.s('ave-kid',A.kid?'1':'0');applyKid()};
@@ -455,27 +500,154 @@ function applyLang(){
   document.documentElement.lang=LANG==='pt'?'pt-BR':LANG;
   $$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
-  while(n=w.nextNode()){const p=n.parentNode;if(SK.has(p.id)||/^(SCRIPT|STYLE|PRE|TEXTAREA|NOSCRIPT|OPTION)$/.test(p.nodeName)||p.closest('#birds,#places,#qz,#cases,#stats'))continue;
+  while(n=w.nextNode()){const p=n.parentNode;if(SK.has(p.id)||/^(SCRIPT|STYLE|PRE|TEXTAREA|NOSCRIPT|OPTION)$/.test(p.nodeName)||p.closest('#birds,#places,#qz,#cases,#stats,#bod,#prog,#badges,#myth,#cols,#idr'))continue;
     if(!TX.has(n)){const t=n.nodeValue.trim();if(!t)continue;TX.set(n,[n.nodeValue,t])}
     const [o,t]=TX.get(n),r=tr(t);n.nodeValue=r===t?o:o.replace(t,r)}
-  $('#rd').textContent=RT;rf();rh();rp();
+  $('#rd').textContent=RT;
+  $$('#d-t option').forEach(o=>{if(!o.dataset.pt){o.dataset.pt=o.textContent;o.value=o.textContent}o.textContent=tr(o.dataset.pt)});
+  [['bs','Buscar ave'],['d-o','Rua, bairro e ponto de referência'],['d-q','Dia e horário aproximado'],['d-d','Quantas aves, quais espécies, perfil ou placa, se houver']].forEach(r=>$('#'+r[0]).placeholder=tr(r[1]));
+  rf();rh();rp();rfl();rb();rid();rmy();rbod();rprog();rpl();rst();dp();rq(1);
 }
-$$('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;S.s('ave-lang',LANG);applyLang()});
+$$('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;S.s('ave-lang',LANG);if(LANG!=='pt')setF('lang');applyLang()});
 
 const U1='https://www.correio24horas.com.br/minha-bahia/',UI='https://www.ba.gov.br/inema/noticias/2026-03/93204/cetas-do-resgate-reabilitacao-o-caminho-de-volta-natureza';
 const ST=[{n:'2,7 mil+',t:'aves silvestres resgatadas na Bahia em oito meses de 2025, segundo a Coppa, a Polícia Ambiental da PM.',u:U1+'veja-quais-sao-as-especies-de-aves-silvestres-mais-apreendidas-na-bahia-0925',s:'Jornal Correio, set. 2025'},
 {n:'1.106',t:'aves apreendidas em 17 operações em Salvador e região metropolitana nos dois meses anteriores a setembro de 2025.',u:U1+'veja-quais-sao-as-especies-de-aves-silvestres-mais-apreendidas-na-bahia-0925',s:'Jornal Correio, set. 2025'},
 {n:'Top 3',t:'Papa-capim, canário-da-terra e cardeal são as mais cobiçadas, segundo a Coppa. Torneios de canto com prêmio em dinheiro aumentam a procura.',u:U1+'veja-quais-sao-as-especies-de-aves-silvestres-mais-apreendidas-na-bahia-0925',s:'Jornal Correio, set. 2025'},
 {n:'58 mil+',t:'animais silvestres, de todos os grupos, chegaram aos CETAS do Inema entre 2021 e 2025. Muitos voltam à natureza depois de reabilitados.',u:UI,s:'Inema, mar. 2026'}];
-const CS=[{d:'26 out. 2025',p:'Camaçari e Dias d’Ávila',t:'A Coppa resgatou 105 aves vendidas em feiras livres das duas cidades. Em Camaçari, duas pessoas foram presas; havia dezenas de papa-capins, além de coleiros, graúnas e um azulão.',u:U1+'mais-de-100-aves-silvestres-sao-resgatadas-na-regiao-metropolitana-de-salvador-1025',s:'Jornal Correio'},
-{d:'3 ago. 2025',p:'Camaçari',t:'Em operação da Coppa no Centro Comercial, cerca de 48 aves foram resgatadas e sete homens foram levados à delegacia.',u:U1+'sete-homens-sao-detidos-e-aves-silvestres-sao-resgatadas-em-comercio-irregular-na-rms-0825',s:'Jornal Correio'},
-{d:'30 ago. 2025',p:'Candeias',t:'Mais de 70 aves foram apreendidas na fiscalização da Coppa e seguiram para um centro de triagem, onde recebem cuidados antes da soltura.',u:U1+'mais-de-70-aves-silvestres-sao-apreendidas-em-candeias-0925',s:'Jornal Correio'},
-{d:'20 mar. 2026',p:'Bahia, CETAS do Inema',t:'O Inema devolveu 50 animais à natureza, vindos de apreensões, resgates e entregas voluntárias. As solturas são semanais, em áreas avaliadas para cada espécie.',u:UI,s:'Inema'},
-{d:'nov. 2026',p:'Feira de Santana',t:'Operação da Polícia Civil com o Ibama apreendeu 392 animais silvestres que seriam vendidos em feira de rua. Vinte e três suspeitos foram detidos e os animais foram para o CETAS do Ibama.',u:'https://www.correio24horas.com.br/bahia/operacao-apreende-392-animais-silvestres-em-feira-de-rua-na-bahia-23-suspeitos-sao-detidos-1126',s:'Jornal Correio'}];
-$('#stats').innerHTML=ST.map(x=>`<div class='st'><b>${x.n}</b><span>${x.t}</span><a href='${x.u}' target='_blank' rel='noopener'>${x.s}</a></div>`).join('');
-$('#cases').innerHTML=CS.map(x=>`<div class='st'><em>${x.d}. ${x.p}</em><span>${x.t}</span><a href='${x.u}' target='_blank' rel='noopener'>Ler a matéria: ${x.s}</a></div>`).join('');
+const CS=[{d:'2025-10-26',p:'Camaçari e Dias d’Ávila',t:'A Coppa resgatou 105 aves vendidas em feiras livres das duas cidades. Em Camaçari, duas pessoas foram presas; havia dezenas de papa-capins, além de coleiros, graúnas e um azulão.',u:U1+'mais-de-100-aves-silvestres-sao-resgatadas-na-regiao-metropolitana-de-salvador-1025',s:'Jornal Correio'},
+{d:'2025-08-03',p:'Camaçari',t:'Em operação da Coppa no Centro Comercial, cerca de 48 aves foram resgatadas e sete homens foram levados à delegacia.',u:U1+'sete-homens-sao-detidos-e-aves-silvestres-sao-resgatadas-em-comercio-irregular-na-rms-0825',s:'Jornal Correio'},
+{d:'2025-08-30',p:'Candeias',t:'Mais de 70 aves foram apreendidas na fiscalização da Coppa e seguiram para um centro de triagem, onde recebem cuidados antes da soltura.',u:U1+'mais-de-70-aves-silvestres-sao-apreendidas-em-candeias-0925',s:'Jornal Correio'},
+{d:'2026-03-20',p:'Bahia, CETAS do Inema',t:'O Inema devolveu 50 animais à natureza, vindos de apreensões, resgates e entregas voluntárias. As solturas são semanais, em áreas avaliadas para cada espécie.',u:UI,s:'Inema'},
+{d:'2026-11',p:'Feira de Santana',t:'Operação da Polícia Civil com o Ibama apreendeu 392 animais silvestres que seriam vendidos em feira de rua. Vinte e três suspeitos foram detidos e os animais foram para o CETAS do Ibama.',u:'https://www.correio24horas.com.br/bahia/operacao-apreende-392-animais-silvestres-em-feira-de-rua-na-bahia-23-suspeitos-sao-detidos-1126',s:'Jornal Correio'}];
 
-applyKid();applyLang();
+
+const BN=['Chestnut-bellied Seed-Finch','Saffron Finch','Green-winged Saltator','Yellow-bellied Seedeater','Rufous-bellied Thrush','Ultramarine Grosbeak','Red-cowled Cardinal','Campo Troupial','Great-billed Seed-Finch','Yellow-faced Siskin','Brazilian Tanager','Palm Tanager','Tropical Mockingbird','Turquoise-fronted Amazon','Red-browed Amazon','Blue-winged Macaw','Lear’s Macaw'];
+const BT=[
+["Famous for its song, it is one of the birds most hunted by traffickers. In many regions it has become rare in the wild.","Forest edges, wetlands and grassy areas.","Famoso por su canto, es una de las aves más perseguidas por traficantes. En varias regiones ya es rara en la naturaleza.","Bordes de bosque, humedales y áreas de pasto."],
+["This little yellow bird of fields, restingas and backyards is so well known that it is trapped in large numbers for illegal sale.","Open fields, restingas and gardens.","El pajarito amarillo de campos, restingas y patios es tan conocido que se captura en gran número para la venta ilegal.","Campos abiertos, restingas y jardines."],
+["Strong, varied song. Sought after as a cage bird, it is among the most common species in the illegal trade.","Forests, secondary growth and forest edges.","Canto fuerte y variado. Muy buscada como ave de jaula, figura entre las especies más comunes del comercio ilegal.","Bosques, vegetación secundaria y bordes de bosque."],
+["A small bird with a yellow belly and dark head, trapped to be kept in a cage.","Grasslands, wetlands and forest edges.","Pequeña ave de vientre amarillo y cabeza oscura, capturada para vivir en jaula.","Pastizales, humedales y bordes de bosque."],
+["Brazil’s national bird, with a striking song. Even though it is common, it may not be taken from the wild or kept without authorization.","Forests, parks and leafy backyards.","Ave símbolo de Brasil, de canto notable. Aunque es común, no puede sacarse de la naturaleza ni mantenerse sin autorización.","Bosques, parques y patios arbolados."],
+["The dark blue male and its lovely song make it a frequent target of traps.","Dry forests, secondary growth and forest edges.","El macho azul oscuro y su lindo canto lo convierten en blanco frecuente de trampas.","Bosques secos, vegetación secundaria y bordes de bosque."],
+["With its red head and striking looks, it is typical of the Northeast. Its beauty makes it a constant target of the illegal trade.","Caatinga and open areas of the Northeast.","De cabeza roja y aspecto llamativo, es típico del Nordeste. Su belleza lo hace blanco constante del comercio ilegal.","Caatinga y áreas abiertas del Nordeste."],
+["Orange and black plumage and a melodious song. One of the most coveted birds of the Northeast.","Caatinga and dry forests of the Northeast.","Plumaje naranja y negro, y canto melodioso. Es una de las aves más codiciadas del Nordeste.","Caatinga y bosques secos del Nordeste."],
+["It has nearly vanished from the wild across much of the country because of cage trapping and habitat loss.","Wetlands and flooded areas; extremely rare today.","Casi desapareció de la naturaleza en gran parte del país por la captura para jaula y la pérdida de hábitat.","Humedales y áreas inundadas; hoy rarísima."],
+["Rare and vulnerable to extinction. Illegal trade and habitat loss have shrunk its populations.","Forests and secondary growth; very hard to see.","Rara y vulnerable a la extinción. La captura para el comercio ilegal y la pérdida de hábitat redujeron sus poblaciones.","Bosques y vegetación secundaria; muy difícil de ver."],
+["Its showy red plumage makes it coveted as a cage bird. Typical of the Atlantic Forest.","Atlantic Forest, forest edges and secondary growth.","Su vistoso plumaje rojo lo hace codiciado como ave de jaula. Típica de la Mata Atlántica.","Mata Atlántica, bordes de bosque y vegetación secundaria."],
+["Common in palm trees, squares and gardens along Bahia’s coast. Easy to watch and should stay free.","Cities, gardens and coconut groves.","Común en palmeras, plazas y jardines del litoral bahiano. Fácil de observar y debe quedar libre.","Ciudades, jardines y cocotales."],
+["It mimics the songs of other birds and is easy to see in restingas and open coastal areas. Watch from a distance.","Restingas, dunes and coastal gardens.","Imita el canto de otras aves y es fácil de ver en la restinga y en áreas abiertas del litoral. Obsérvala de lejos.","Restingas, dunas y jardines del litoral."],
+["Chicks are taken from nests to become pets. Every raided nest shrinks the population.","Caatinga, cerrado and inland forests of Bahia.","Los polluelos se sacan de los nidos para ser mascotas. Cada nido saqueado reduce la población.","Caatinga, cerrado y bosques del interior bahiano."],
+["An Atlantic Forest parrot, threatened by chick capture and deforestation.","Atlantic Forest of Bahia and neighboring states.","Loro de la Mata Atlántica, amenazado por la captura de polluelos y la deforestación.","Mata Atlántica de Bahía y estados vecinos."],
+["A small green macaw of the forest, taken from the wild to become a pet. Forest loss also threatens it.","Forests and forest edges.","Pequeña guacamaya verde de bosque, sacada de la naturaleza para ser mascota. La pérdida de bosque también la amenaza.","Bosques y bordes de bosque."],
+["A rare blue bird of Bahia’s backlands. It was a target of traffickers and now depends on conservation programs.","Bahia backlands, Canudos region.","Ave azul y rara del sertón bahiano. Fue blanco de traficantes y hoy depende de programas de conservación.","Sertón de Bahía, región de Canudos."]];
+const BC=['kn','yo','c','yk','on','b','rc','ok','k','yk','r','g','cn','gy','gr','gb','b'];
+const CL=[['y','Amarela','Yellow','Amarillo','#f2c230'],['o','Laranja','Orange','Naranja','#f08a1c'],['r','Vermelha','Red','Roja','#d3322b'],['b','Azul','Blue','Azul','#2a4fa3'],['g','Verde','Green','Verde','#3fa34d'],['k','Preta ou escura','Black or dark','Negra u oscura','#1a1a1a'],['n','Marrom','Brown','Marrón','#7a4a2a'],['c','Cinza','Gray','Gris','#8b9196']];
+const PTT=[["Lagoon, trails and forest areas.","Thrushes, tanagers and waterbirds may appear.","Laguna, senderos y áreas de bosque.","Pueden aparecer zorzales, tangaras y aves acuáticas."],
+["Lagoons and restinga dunes.","Tropical mockingbirds and birds of open areas may appear.","Lagunas y dunas de restinga.","Pueden aparecer sabiá-da-praia y aves de áreas abiertas."],
+["An urban Atlantic Forest fragment.","Tanagers, thrushes and other forest birds may appear.","Fragmento urbano de Mata Atlántica.","Pueden aparecer tangaras, zorzales y otras aves de bosque."],
+["Atlantic Forest and trails.","Forest and forest-edge birds may appear.","Mata Atlántica y senderos.","Pueden aparecer aves de bosque y de bordes de bosque."],
+["Restinga, river and forest on the north coast.","Restinga birds and waterbirds may appear.","Restinga, río y bosque del litoral norte.","Pueden aparecer aves de restinga y aves acuáticas."],
+["Lagoons and restinga.","Waterbirds and birds of open areas may appear.","Lagunas y restinga.","Pueden aparecer aves acuáticas y de áreas abiertas."],
+["River mouth with mangrove and beach.","Herons and other waterbirds may appear.","Desembocadura del río con manglar y playa.","Pueden aparecer garzas y otras aves acuáticas."]];
+const QT=[
+[["Capturing a wild bird from nature without authorization is…",["Allowed if it is just one","An environmental crime","Allowed during festivals","Allowed if it is a chick"],"It is a crime under the Environmental Crimes Law, even for a single bird or a chick."],["Capturar un ave silvestre de la naturaleza sin autorización es…",["Permitido si es solo una","Un delito ambiental","Permitido en época de fiestas","Permitido si es un polluelo"],"Es delito según la Ley de Crímenes Ambientales, aunque sea una sola ave o un polluelo."]],
+[["What shows that a songbird may have been bred legally?",["Being very tame","Having a nice song","An official leg band and the breeder’s paperwork","The seller swearing it is legal"],"Only the official band and the authorized breeder’s papers prove the origin."],["¿Qué indica que un ave canora pudo ser criada legalmente?",["Ser muy mansa","Tener un lindo canto","Anilla oficial en la pata y documentación del criadero","Que el vendedor jure que es legal"],"Solo la anilla oficial y los papeles del criadero autorizado prueban el origen."]],
+[["You found an injured wild bird. What should you do?",["Raise it at home until it recovers","Keep it somewhere calm and dark and call IBAMA or the environmental police","Release it in any forest","Sell it to a breeder"],"Keeping the bird quiet and asking for guidance improves its chances of recovery."],["Encontraste un ave silvestre herida. ¿Qué hacer?",["Criarla en casa hasta que mejore","Dejarla en un lugar tranquilo y oscuro y llamar al IBAMA o a la policía ambiental","Soltarla en cualquier bosque","Venderla a un criador"],"Mantener al ave tranquila y pedir orientación aumenta sus posibilidades de recuperación."]],
+[["Why does buying “just one” bird help trafficking?",["It doesn’t help at all","It only affects rare birds","The purchase feeds demand for new captures","It only affects macaws"],"Every purchase keeps the illegal trade profitable and encourages new captures."],["¿Por qué comprar “solo una” ave ayuda al tráfico?",["No ayuda en nada","Solo afecta a aves raras","La compra alimenta la demanda de nuevas capturas","Solo afecta a las guacamayas"],"Cada compra mantiene rentable el comercio ilegal y estimula nuevas capturas."]],
+[["What is a legal, nature-friendly way to enjoy birds?",["Birdwatching","Setting a trap in the backyard","Buying at a market without a receipt","Swapping birds with neighbors"],"Watching and photographing free birds is delightful without taking any from the wild."],["¿Cuál es una forma legal y amiga de la naturaleza de disfrutar las aves?",["Observación de aves","Armar una trampa en el patio","Comprar en la feria sin factura","Intercambiar aves con vecinos"],"Observar y fotografiar aves libres encanta sin sacar ninguna de la naturaleza."]]];
+const KQT=[
+[["Is a caged bird happy?",["No: it wants to fly free","Yes, it loves being locked up","Only if the cage is pretty","Only at night"],"Birds need to fly, look for food and sing in nature."],["¿Un pajarito enjaulado es feliz?",["No: quiere volar libre","Sí, le encanta estar preso","Solo si la jaula es bonita","Solo de noche"],"Las aves necesitan volar, buscar comida y cantar en la naturaleza."]],
+[["Where does the curió live best?",["In the forest, free","In a cage","In a box","Inside a house"],"The forest is its home, with food, trees and other curiós."],["¿Dónde vive mejor el curió?",["En el bosque, libre","En una jaula","En una caja","Dentro de casa"],"El bosque es su casa, con comida, árboles y otros curiós."]],
+[["You saw someone selling wild birds. What should you do?",["Tell an adult so they can report it","Buy one","Take one to release by yourself","Pretend you didn’t see"],"An adult can call the reporting channels and alert those who can help."],["Viste a alguien vendiendo pajaritos del bosque. ¿Qué hacer?",["Contarle a un adulto para denunciar","Comprar uno","Llevarte uno para soltarlo solo","Hacer como que no viste"],"Un adulto puede llamar a los canales de denuncia y avisar a quien puede ayudar."]],
+[["How can you watch birds without hurting them?",["From far away, with binoculars and quietly","Catching them by hand","Luring them with food","Running after them"],"Watching from a distance keeps the bird calm and free."],["¿Cómo ver aves sin lastimarlas?",["De lejos, con prismáticos y en silencio","Atrapándolas con la mano","Atrayéndolas con comida","Corriendo tras ellas"],"Observar de lejos mantiene al ave tranquila y libre."]]];
+const KFT=[["A caged bird misses the forest: it needs to fly, sing and play free.","El pajarito enjaulado extraña el bosque: necesita volar, cantar y jugar libre."],["Many birds get sick when they are taken from nature.","Muchos pajaritos se enferman cuando los sacan de la naturaleza."],["Birds carry seeds from place to place and help trees grow.","Las aves llevan semillas de un lugar a otro y ayudan a crecer a los árboles."],["When someone buys a forest bird, more people go out to catch them.","Quien compra un pajarito del bosque hace que más gente salga a cazar."],["When a bird is rescued, vets take care of it and then it goes back to the forest.","Cuando se salva a un pajarito, veterinarios lo cuidan y luego vuelve al bosque."]];
+const STN=[['2.7k+','2,7 mil+'],['1,106','1.106'],['Top 3','Top 3'],['58k+','58 mil+']];
+const STT=[["wild birds rescued in Bahia in eight months of 2025, according to Coppa, the Military Police’s environmental unit.","aves silvestres rescatadas en Bahía en ocho meses de 2025, según la Coppa, la policía ambiental de la PM."],["birds seized in 17 operations in Salvador and the metro area in the two months before September 2025.","aves incautadas en 17 operaciones en Salvador y la región metropolitana en los dos meses previos a septiembre de 2025."],["Papa-capim, saffron finch and cardinal are the most coveted, says Coppa. Singing tournaments with cash prizes increase demand.","El papa-capim, el canario de la tierra y el cardenal son los más codiciados, según la Coppa. Los torneos de canto con premios en dinero aumentan la demanda."],["wild animals, of all groups, reached Inema’s CETAS between 2021 and 2025. Many return to the wild after rehabilitation.","animales silvestres, de todos los grupos, llegaron a los CETAS del Inema entre 2021 y 2025. Muchos vuelven a la naturaleza tras rehabilitarse."]];
+const CST=[["Coppa rescued 105 birds sold at open-air markets in both cities. In Camaçari, two people were arrested; there were dozens of papa-capins, plus coleiros, graúnas and an azulão.","La Coppa rescató 105 aves vendidas en ferias libres de las dos ciudades. En Camaçari hubo dos detenidos; había decenas de papa-capins, además de coleiros, graúnas y un azulão."],["In a Coppa operation at the Centro Comercial, about 48 birds were rescued and seven men were taken to the police station.","En una operación de la Coppa en el Centro Comercial se rescataron unas 48 aves y siete hombres fueron llevados a la comisaría."],["More than 70 birds were seized in a Coppa inspection and sent to a screening center, where they receive care before release.","Más de 70 aves fueron incautadas en una fiscalización de la Coppa y llevadas a un centro de triaje, donde reciben cuidados antes de ser liberadas."],["Inema returned 50 animals to the wild, from seizures, rescues and voluntary surrenders. Releases happen weekly, in areas assessed for each species.","El Inema devolvió 50 animales a la naturaleza, provenientes de incautaciones, rescates y entregas voluntarias. Las liberaciones son semanales, en áreas evaluadas para cada especie."],["A Civil Police operation with Ibama seized 392 wild animals about to be sold at a street market. Twenty-three suspects were detained and the animals went to Ibama’s CETAS.","Una operación de la Policía Civil con el Ibama incautó 392 animales silvestres que iban a venderse en una feria callejera. Veintitrés sospechosos fueron detenidos y los animales fueron al CETAS del Ibama."]];
+const MY=[['Ave que nasceu em gaiola pode ser solta em qualquer mata.',1,'Aves de cativeiro muitas vezes não sabem buscar comida nem fugir de predadores. Entregue ao CETAS para avaliação.'],['Passarinho que canta na gaiola está feliz.',1,'O canto não prova bem-estar. A ave precisa de espaço, voo e vida natural.'],['Comprar só uma ave não faz diferença.',1,'Cada compra mantém a demanda, e a demanda mantém as capturas.'],['Só aves raras são protegidas por lei.',1,'A fauna silvestre nativa é protegida, seja rara ou comum.'],['Entregar voluntariamente uma ave silvestre ao órgão ambiental não gera sanções.',0,'Segundo o Inema, a entrega voluntária é isenta de sanções. Use o Disque Fauna.']];
+const MT=[['A bird born in a cage can be released in any forest.','Captive birds often can’t find food or escape predators. Hand them to a CETAS for assessment.','Un ave nacida en jaula puede soltarse en cualquier bosque.','Las aves de cautiverio a menudo no saben buscar comida ni huir de depredadores. Entrégalas a un CETAS para evaluación.'],['A caged bird that sings is happy.','Singing does not prove well-being. A bird needs space, flight and a natural life.','Un pajarito que canta en la jaula es feliz.','El canto no prueba bienestar. El ave necesita espacio, vuelo y vida natural.'],['Buying just one bird makes no difference.','Every purchase keeps demand alive, and demand keeps captures going.','Comprar solo una ave no hace diferencia.','Cada compra mantiene la demanda, y la demanda mantiene las capturas.'],['Only rare birds are protected by law.','Native wildlife is protected, whether rare or common.','Solo las aves raras están protegidas por ley.','La fauna silvestre nativa está protegida, sea rara o común.'],['Voluntarily handing a wild bird to the environmental agency brings no penalties.','According to Inema, voluntary surrender is exempt from sanctions. Use the Wildlife Line.','Entregar voluntariamente un ave silvestre al órgano ambiental no genera sanciones.','Según el Inema, la entrega voluntaria está exenta de sanciones. Usa la Línea de Fauna.']];
+const BG=[['pledge','Compromisso','Pledge','Compromiso','Assuma o compromisso','Take the pledge','Asume el compromiso'],['seen','Observador','Watcher','Observador','Marque 5 aves como vistas','Mark 5 birds as seen','Marca 5 aves como vistas'],['quiz','Guardião','Guardian','Guardián','Acerte 5 de 5 no quiz','Get 5 of 5 on the quiz','Acierta 5 de 5 en el quiz'],['tabs','Explorador','Explorer','Explorador','Visite todas as abas','Visit every tab','Visita todas las pestañas'],['lang','Poliglota','Polyglot','Políglota','Use outro idioma','Use another language','Usa otro idioma'],['share','Divulgador','Advocate','Divulgador','Compartilhe o app','Share the app','Comparte la app']];
+const T2=[
+['Aqui na nossa região','Here in our region','Aquí en nuestra región'],
+['O litoral norte e a região metropolitana','Salvador’s north coast and metropolitan area have Atlantic Forest, restingas (coastal scrub), dunes and lagoons. In Camaçari, protected areas such as APA Rio Capivara and APA Lagoas de Guarajuba shelter this habitat, home to birds like the saffron finch and the curió.','El litoral norte y la región metropolitana de Salvador tienen Mata Atlántica, restingas, dunas y lagunas. En Camaçari, áreas como la APA Rio Capivara y la APA Lagoas de Guarajuba protegen este ambiente, hogar de aves como el canario de la tierra y el curió.'],
+['Em Salvador, parques como','In Salvador, parks such as Pituaçu and the Abaeté area are also great places to watch free birds.','En Salvador, parques como Pituaçu y la zona de Abaeté también son ideales para observar aves libres.'],
+['Dica: no Chrome do Android','Tip: in Chrome on Android, tap ⋮ and then “Add to Home screen” to use it like an app.','Consejo: en Chrome para Android, toca ⋮ y luego “Añadir a la pantalla de inicio” para usarla como aplicación.'],
+['Aves mais visadas','Most targeted birds','Aves más buscadas'],
+['Toque em uma ave para saber mais.','Tap a bird to learn more. The drawings show approximate colors; for real photos use “See photos of the species”. All are protected by law when taken from the wild, and where each bird occurs depends on the habitat.','Toca un ave para saber más. Los dibujos muestran los colores aproximados; para ver fotos reales usa “Ver fotos de la especie”. Todas están protegidas por ley cuando se sacan de la naturaleza, y su presencia depende del ambiente.'],
+['Gosta de aves? Observe.','Like birds? Watch them.','¿Te gustan las aves? Obsérvalas.'],
+['Binóculo, câmera e um','Binoculars, a camera and a notebook show the beauty of birds without taking any from the wild. Many birdwatching groups welcome beginners.','Prismáticos, cámara y un cuaderno muestran la belleza de las aves sin sacar ninguna de la naturaleza. Muchos grupos de observación aceptan principiantes.'],
+['Ver onde observar','Where to watch','Dónde observar'],
+['Onde observar','Where to watch birds','Dónde observar aves'],
+['Lugares da região metropolitana','Places in the metropolitan area to see free birds. What shows up depends on time, season and place; check opening hours and access rules before you go.','Lugares de la región metropolitana para ver aves libres. Lo que aparece varía según la hora, la estación y el lugar; confirma horarios y reglas de acceso antes de ir.'],
+['Como observar sem incomodar','How to watch without disturbing','Cómo observar sin molestar'],
+['Vá cedo: o começo','Go early: early morning has more active birds.','Ve temprano: al comienzo de la mañana hay más aves activas.'],
+['Leve binóculo e fale baixo.','Bring binoculars and speak softly.','Lleva prismáticos y habla en voz baja.'],
+['Não alimente e não use áudio','Don’t feed birds or use audio to lure them.','No alimentes ni uses audio para atraer aves.'],
+['Fique nas trilhas','Stay on the trails and don’t touch nests.','Quédate en los senderos y no toques los nidos.'],
+['Teste seus conhecimentos','Test your knowledge','Pon a prueba tus conocimientos'],
+['Mitos e verdades','Myths and facts','Mitos y verdades'],
+['Casos e dados','Cases and data','Casos y datos'],
+['Números e ocorrências','Recent numbers and cases in Bahia, from public agencies and the press. Checked in December 2026; numbers change. Summaries written by the app, with a link to the full story.','Cifras y casos recientes en Bahía, de órganos públicos y de la prensa. Verificado en diciembre de 2026; las cifras cambian. Resúmenes hechos por la app, con el enlace a la nota completa.'],
+['Casos recentes','Recent cases','Casos recientes'],
+['Contatos oficiais na Bahia','Official contacts in Bahia','Contactos oficiales en Bahía'],
+['Disque Fauna do Inema','Inema Wildlife Line (WhatsApp): injured bird, rescue and voluntary surrender at the Salvador CETAS','Línea de Fauna del Inema (WhatsApp): ave herida, rescate y entrega voluntaria en el CETAS de Salvador'],
+['Disque Denúncia do Inema','Inema crime tip line','Línea de denuncias del Inema'],
+['E-mail de denúncias','Inema reports e-mail','Correo de denuncias del Inema'],
+['Inema, em Salvador.','Inema, in Salvador. Monday to Friday, 8:30–12:30 and 13:30–17:30','Inema, en Salvador. De lunes a viernes, de 8:30 a 12:30 y de 13:30 a 17:30'],
+['Segundo o Inema, a entrega','According to Inema, voluntarily handing in a wild animal carries no penalties. Phone numbers for the Salvador and Camaçari city governments could not be confirmed; look for the environment department on each city’s website. Contacts checked in official sources in December 2026.','Según el Inema, la entrega voluntaria de un animal silvestre está exenta de sanciones. No se pudieron confirmar los teléfonos de las alcaldías de Salvador y Camaçari; busca la secretaría de medio ambiente en el sitio de cada una. Contactos verificados en fuentes oficiales en diciembre de 2026.'],
+['Monte sua denúncia','Build your report','Arma tu denuncia'],
+['O texto fica só no seu aparelho.','The text stays on your device. Then copy it, share it through the channel you prefer, or read it out during the call (the text is generated in Portuguese, for the authorities).','El texto queda solo en tu dispositivo. Luego puedes copiarlo, compartirlo por el canal que prefieras o leerlo durante la llamada (se genera en portugués, para las autoridades).'],
+['O que você viu','What you saw','Qué viste'],['Onde','Where','Dónde'],['Quando','When','Cuándo'],['Descrição','Description','Descripción'],
+['Venda de aves','Sale of birds','Venta de aves'],['Aves em gaiolas pequenas','Birds in small or hidden cages','Aves en jaulas pequeñas o escondidas'],['Captura ou armadilha','Capture or trap','Captura o trampa'],['Transporte suspeito','Suspicious transport','Transporte sospechoso'],['Outro','Other','Otro'],
+['Rua, bairro e ponto','Street, neighborhood and landmark','Calle, barrio y punto de referencia'],['Dia e horário aproximado','Approximate day and time','Día y hora aproximados'],['Quantas aves, quais','How many birds, which species, profile or plate, if any','Cuántas aves, qué especies, perfil o placa, si hay'],
+['Compartilhar texto','Share text','Compartir texto'],['Copiar texto','Copy text','Copiar texto'],
+['Ajude a denúncia','Help the report work','Ayuda a que la denuncia funcione'],
+['Anote o local exato','Note the exact place, day and time.','Anota el lugar exacto, el día y la hora.'],
+['Descreva as aves:','Describe the birds: species, how many, and whether they are in small cages.','Describe las aves: especie, cantidad y si están en jaulas pequeñas.'],
+['Registre perfil','Record the social media profile, listing or vehicle plate, if any.','Registra el perfil de red social, el anuncio o la placa del vehículo, si hay.'],
+['Fotografe só se','Take photos only if it is safe and discreet.','Fotografía solo si es seguro y discreto.'],
+['Encontrou uma ave silvestre','Found an injured wild bird or a chick?','¿Encontraste un ave silvestre herida o un polluelo?'],
+['Coloque em uma caixa','Place it in a cardboard box with air holes, dark and quiet.','Colócala en una caja de cartón con agujeros, oscura y silenciosa.'],
+['Mantenha longe de crianças','Keep it away from children and pets.','Mantenla lejos de niños y mascotas.'],
+['Ligue para o IBAMA','Call IBAMA or the environmental police and ask where to take it.','Llama al IBAMA o a la policía ambiental y pregunta dónde entregarla.'],
+['Evite','Avoid','Evita'],
+['Comprar ave “só uma”','Buying “just one” bird, even out of pity.','Comprar “solo una” ave, incluso por pena.'],
+['Forçar água ou comida','Forcing water or food on the bird.','Forzar agua o comida al ave.'],
+['Soltar ave de cativeiro','Releasing a captive bird in any forest: it may not survive or adapt.','Soltar un ave de cautiverio en cualquier bosque: puede no sobrevivir ni adaptarse.'],
+['Como saber se é legal','How to tell if it is legal','Cómo saber si es legal'],
+['Aves canoras criadas em casa','Songbirds kept at home must come from an authorized breeder, with an official leg band and paperwork. No band and no papers: be suspicious and don’t buy.','Las aves canoras criadas en casa deben venir de un criadero autorizado, con anilla oficial en la pata y documentación. Sin anilla y sin papeles, desconfía y no compres.'],
+['Conteúdo educativo.','Educational content. Capturing, selling or keeping wild birds without authorization is a crime under Brazil’s Environmental Crimes Law (Law 9,605/1998), besides fines. Check current channels on the IBAMA and INEMA websites.','Contenido educativo. Capturar, vender o mantener aves silvestres sin autorización es delito según la Ley de Crímenes Ambientales de Brasil (Ley 9.605/1998), además de multas. Consulta los canales actualizados en los sitios del IBAMA y del INEMA.'],
+['Seu progresso','Your progress','Tu progreso'],['Conquistas','Badges','Logros'],['Ave do dia','Bird of the day','Ave del día'],
+['Qual ave é essa?','Which bird is this?','¿Qué ave es esta?'],['Toque na cor principal','Tap the main color you saw.','Toca el color principal que viste.'],['Nenhuma ave da lista','No bird in the list matches.','Ninguna ave de la lista coincide.'],['Buscar ave','Search birds',''],
+['Tema','Theme',''],['Claro','Light',''],['Escuro','Dark','Oscuro'],
+['Muito capturado','Heavily trapped','Muy capturado'],['Capturado','Trapped',''],['Ameaçado','Threatened','Amenazado'],['Ameaçadas','Threatened','Amenazadas'],['Comum na região','Common in the region','Común en la región'],
+['Ver fotos da espécie','See photos of the species','Ver fotos de la especie'],['Abrir mapa','Open map',''],['Todas','All',''],['Canoras','Songbirds',''],['Papagaios e araras','Parrots and macaws','Loros y guacamayas'],['Mata Atlântica e restinga','Atlantic Forest and restinga','Mata Atlántica y restinga'],
+['Já vi esta ave','I’ve seen this bird','Ya vi esta ave'],['Marcar como vista','Mark as seen',''],['Ouvir','Listen','Escuchar'],['Compartilhar','Share','Compartir'],
+['Mito.','Myth.',''],['Verdade.','Fact.','Verdad.'],
+['Guardião das aves!','Bird guardian!','¡Guardián de las aves!'],['Muito bem! Falta pouco','Very good! Almost a perfect score.','¡Muy bien! Falta poco para la nota máxima.'],['Quase lá. Revise','Almost there. Review the tips and try again.','Casi. Repasa los consejos e inténtalo de nuevo.'],['Vale rever o conteúdo','Worth reviewing the content and trying again.','Conviene repasar el contenido e intentarlo otra vez.'],
+['Jogar de novo','Play again','Jugar de nuevo'],['Compartilhar resultado','Share result','Compartir resultado'],['Correto.','Correct.',''],['Não foi dessa vez.','Not this time.','Esta vez no.'],['Próxima pergunta','Next question','Siguiente pregunta'],['Ver resultado','See result',''],
+['Texto copiado','Text copied',''],['Não foi possível copiar','Could not copy','No se pudo copiar'],['Selecione o texto acima','Select the text above and copy it','Selecciona el texto de arriba y cópialo'],
+['Parar leitura','Stop reading','Detener lectura'],['Leitura indisponível','Reading unavailable on this device','Lectura no disponible en este dispositivo'],
+['Ler a matéria:','Read the story:','Leer la nota:'],
+['Camaçari e Dias d’Ávila','Camaçari and Dias d’Ávila','Camaçari y Dias d’Ávila'],['Bahia, CETAS do Inema','Bahia, Inema CETAS','Bahía, CETAS del Inema'],['Feira de Santana','Feira de Santana','']];
+T2.forEach(r=>{D.en[r[0]]=r[1];D.es[r[0]]=r[2]});
+const fd=d=>{const a=d.split('-').map(Number),o=a[2]?{day:'numeric',month:'short',year:'numeric'}:{month:'short',year:'numeric'};return new Date(a[0],a[1]-1,a[2]||1).toLocaleDateString(pick('pt-BR','en-US','es-ES'),o)};
+function rst(){const k=LANG==='en'?0:1;
+  $('#stats').innerHTML=ST.map((x,i)=>`<div class='st'><b>${LANG==='pt'?x.n:STN[i][k]}</b><span>${LANG==='pt'?x.t:STT[i][k]}</span><a href='${x.u}' target='_blank' rel='noopener'>${x.s}</a></div>`).join('');
+  $('#cases').innerHTML=CS.map((x,i)=>`<div class='st'><em>${fd(x.d)}. ${tr(x.p)}</em><span>${LANG==='pt'?x.t:CST[i][k]}</span><a href='${x.u}' target='_blank' rel='noopener'>${tr('Ler a matéria:')} ${x.s}</a></div>`).join('')}
+function rmy(){$('#myth').innerHTML=MY.map((m,i)=>{const t=MT[i];return `<details><summary><span><b>${pick(m[0],t[0],t[2])}</b></span></summary><p><b>${tr(m[1]?'Mito.':'Verdade.')}</b> ${pick(m[2],t[1],t[3])}</p></details>`}).join('')}
+function rbod(){const b=B[Math.floor(Date.now()/864e5)%B.length];$('#bod').innerHTML=`<h2>${tr('Ave do dia')}</h2><div class='bod'>${gl(b)}<div><b>${bn(b)}</b><em>${b.s}</em><p>${bd(b)}</p></div></div>`}
+function badges(){const dn={pledge:S.g('asas-pledge')==='1',seen:SEEN.length>=5,quiz:(+S.g('asas-best')||0)>=5,tabs:(FL.tabs||[]).length>=TABS.length,lang:!!FL.lang,share:!!FL.share};
+  $('#badges').innerHTML=BG.map(g=>`<div class='bg${dn[g[0]]?' on':''}'><b>${pick(g[1],g[2],g[3])}</b><span>${dn[g[0]]?'✓':pick(g[4],g[5],g[6])}</span></div>`).join('')}
+function rprog(){const n=SEEN.length;$('#prog').textContent=pick(`Você já viu ${n} de ${B.length} aves da lista.`,`You have seen ${n} of ${B.length} birds on the list.`,`Has visto ${n} de ${B.length} aves de la lista.`);badges()}
+let cf='';
+function rid(){$('#cols').innerHTML=CL.map(c=>`<button class='link${cf===c[0]?' on':''}' data-c='${c[0]}' aria-pressed='${cf===c[0]}'><i class='dot' style='background:${c[4]}'></i> ${pick(c[1],c[2],c[3])}</button>`).join('');
+  $('#idr').innerHTML=cf?(B.filter((b,i)=>BC[i].includes(cf)).map(b=>`<button class='link' data-n='${b.i}'>${bn(b)}</button>`).join('')||tr('Nenhuma ave da lista combina.')):''}
+$('#idf').onclick=e=>{const c=e.target.closest('[data-c]'),n=e.target.closest('[data-n]');if(c){cf=cf===c.dataset.c?'':c.dataset.c;rid()}if(n){$('#bs').value=B[+n.dataset.n].s;gf='all';rfl();rb();$('#birds').scrollIntoView({behavior:'smooth'})}};
+function applyTheme(){const t=S.g('ave-th')||'auto',r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.dataset.theme=t;$$('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t))}
+$$('[data-th]').forEach(b=>b.onclick=()=>{S.s('ave-th',b.dataset.th);applyTheme()});
+applyTheme();applyKid();applyLang();INIT=1;badges();
 </script>
 </body>
 </html>
